@@ -58,7 +58,7 @@ Organiza EnCatalogo.pe, el sistema de ventas e inventario para marcas de retail 
 🇲🇽 7:15 pm · 🇨🇴 8:15 pm · 🇨🇱🇦🇷 10:15 pm
 
 ✅ Inscripción gratuita · Cupos limitados
-👉 Reserva tu cupo aquí: [LINK LUMA]
+👉 Reserva tu cupo aquí: https://luma.com/502wjcs6
 
 📲 @encatalogo.pe
 ```
@@ -68,5 +68,5 @@ Organiza EnCatalogo.pe, el sistema de ventas e inventario para marcas de retail 
 ```
 ⏰ *Hoy a las 8:15 pm (hora Perú)*: webinar gratuito *Prepara tu negocio para vender en Navidad* con Jaime Fernández Chávez.
 
-¿Ya tienes tu cupo? Regístrate aquí 👉 [LINK LUMA]
+¿Ya tienes tu cupo? Regístrate aquí 👉 https://luma.com/502wjcs6
 ```
