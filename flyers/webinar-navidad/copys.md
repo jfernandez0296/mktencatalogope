@@ -38,3 +38,35 @@ En diciembre los mensajes se multiplican, el stock se mueve rápido y cada venta
 Organiza EnCatalogo.pe, el sistema de ventas e inventario para marcas de retail peruanas.
 📲 @encatalogo.pe
 ```
+
+## ¿Qué va en el mensaje de WhatsApp?
+
+```
+🎄 *Webinar gratuito: Prepara tu negocio para vender en Navidad*
+
+¿Tu tienda está lista para la temporada más fuerte del año? En diciembre los mensajes se multiplican, el stock se mueve rápido y cada venta perdida duele más.
+
+📌 *¿Qué verás?*
+1. ¿Qué productos y tallas reponer antes de la temporada alta?
+2. ¿Cómo atender el doble de mensajes por WhatsApp sin perder ventas?
+3. ¿Cómo crear fotos de catálogo navideñas con IA en minutos?
+
+🎙️ *Ponente:* Jaime Fernández Chávez
+
+📅 *Jueves 3 de diciembre*
+⏰ *8:15 pm (hora Perú)*
+🇲🇽 7:15 pm · 🇨🇴 8:15 pm · 🇨🇱🇦🇷 10:15 pm
+
+✅ Inscripción gratuita · Cupos limitados
+👉 Reserva tu cupo aquí: [LINK LUMA]
+
+📲 @encatalogo.pe
+```
+
+## ¿Qué va en el recordatorio de WhatsApp?
+
+```
+⏰ *Hoy a las 8:15 pm (hora Perú)*: webinar gratuito *Prepara tu negocio para vender en Navidad* con Jaime Fernández Chávez.
+
+¿Ya tienes tu cupo? Regístrate aquí 👉 [LINK LUMA]
+```

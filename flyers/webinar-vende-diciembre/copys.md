@@ -38,3 +38,35 @@ Un chatbot contesta lo que le preguntan. Un vendedor recomienda, envía fotos y 
 Organiza EnCatalogo.pe, el sistema de ventas e inventario para marcas de retail peruanas.
 📲 @encatalogo.pe
 ```
+
+## ¿Qué va en el mensaje de WhatsApp?
+
+```
+💬 *Webinar gratuito: Del chat al pago, vende más en diciembre*
+
+¿Tus clientes preguntan por WhatsApp, piden fotos y precios… y luego desaparecen? Un chatbot contesta. Un vendedor cierra la venta.
+
+📌 *¿Qué verás?*
+1. ¿En qué se diferencia un vendedor IA de un chatbot?
+2. ¿Cómo validar pagos con Yape, Plin o transferencia en el mismo chat?
+3. ¿Cómo recuperar a los clientes que dejaron de responder?
+
+🎙️ *Ponente:* Jaime Fernández Chávez
+
+📅 *Martes 8 de diciembre*
+⏰ *8:30 pm (hora Perú)*
+🇲🇽 7:30 pm · 🇨🇴 8:30 pm · 🇨🇱🇦🇷 10:30 pm
+
+✅ Inscripción gratuita · Cupos limitados
+👉 Reserva tu cupo aquí: [LINK LUMA]
+
+📲 @encatalogo.pe
+```
+
+## ¿Qué va en el recordatorio de WhatsApp?
+
+```
+⏰ *Hoy a las 8:30 pm (hora Perú)*: webinar gratuito *Del chat al pago: vende más en diciembre* con Jaime Fernández Chávez.
+
+¿Ya tienes tu cupo? Regístrate aquí 👉 [LINK LUMA]
+```
