@@ -1,122 +1,232 @@
-# EnCatalogo.pe — 6 guiones para grabar con tu cara
+# EnCatalogo.pe — 6 guiones a cámara de 1:30
 
-Formato: vertical 9:16, ~45–60 s, **Jaime a cámara** (A-roll) intercalado con pantallas de los videos ya hechos (B-roll).
-Datos: solo `brand/encatalogo/producto.md`. Mismos 6 temas que `docs/guiones-6-videos.md`, reescritos en primera persona.
+Formato: vertical 9:16, **1:30 cada uno**, Jaime a cámara. Las pantallas (B-ROLL) salen de los videos animados de `videos/encatalogo-*/renders/` y se ponen encima de tu voz.
+Datos: solo `brand/encatalogo/producto.md`. Cada guion tiene ~210 palabras habladas (≈ 1:30 a ritmo natural).
 
-## Cómo grabarlos
+**Cómo grabarlos**
+- Celular en vertical, a la altura de los ojos, luz de frente.
+- Graba cada bloque por separado; si te equivocas, repites solo ese bloque.
+- El gancho va mirando directo a cámara y sin saludar antes.
+- Subtítulos siempre.
 
-- **Encuadre:** celular en vertical, a la altura de los ojos, plano medio (pecho para arriba). Luz de frente: ventana o aro de luz detrás del celular.
-- **Audio:** micrófono de solapa o el del celular a un palmo de distancia, en un lugar sin eco.
-- **Ritmo:** el gancho (toma 1) en los primeros 3 segundos y sin saludo. Nada de "hola, soy Jaime" al inicio: eso va al final o en el texto.
-- **Tomas cortas:** graba cada línea por separado; si te equivocas, repite solo esa línea. Así es fácil de editar.
-- **B-roll:** las pantallas indicadas salen de los videos animados de `videos/encatalogo-*/renders/`. Se ponen encima de tu voz, a pantalla completa o en la mitad superior con tu cara abajo.
-- **Subtítulos:** siempre. La mayoría ve los videos sin sonido.
-- **Tono:** como le explicarías a un amigo que tiene una tienda. Natural, peruano, sin leer.
-
-Leyenda: **[CÁM]** = tú a cámara · **[B-ROLL]** = pantalla encima de tu voz.
+Leyenda: TEXTO = texto en pantalla · VISUAL = qué se ve (CÁM = tú a cámara; B-ROLL = pantalla encima de tu voz) · AUDIO = lo que dices.
 
 ---
 
-## 1. «¿Todavía facturas a mano?» — Facturación y caja
+## 1. ¿Todavía facturas a mano? — Facturación y caja
 
-**Gancho:** el caos de tener cuaderno, calculadora y otro sistema.
+**[0:00–0:06] GANCHO**
+TEXTO: "¿CUADERNO + CALCULADORA + OTRO SISTEMA?"
+VISUAL: CÁM, levantas un cuaderno de ventas.
+AUDIO: "¿Todavía anotas tus ventas en un cuaderno y después facturas en otro sistema? Entonces este video es para ti."
 
-| # | Toma | Qué dices | En pantalla |
-|---|---|---|---|
-| 1 | [CÁM] Muestras un cuaderno a la cámara | ¿Todavía anotas tus ventas en un cuaderno y después facturas en otro sistema? | Texto: «¿Cuaderno + calculadora + otro sistema?» |
-| 2 | [CÁM] | A mí me tocó ver muchas tiendas así. Y al final del día, nada cuadra. | — |
-| 3 | [B-ROLL] Caja del video 1 | En EnCatalogo vendes, cobras y facturas en el mismo flujo. | Vendes → Cobras → Facturas |
-| 4 | [B-ROLL] Las tres tarjetas que se marcan | Registras la venta en la caja y en ese momento se actualizan tres cosas: la caja, el inventario y el comprobante. | Caja ✓ · Stock ✓ · Comprobante ✓ |
-| 5 | [B-ROLL] Factura con sello | La factura electrónica sale aceptada por SUNAT, con el IGV ya calculado. | «Aceptado por SUNAT» |
-| 6 | [CÁM] | El módulo de facturación cuesta cincuenta soles al mes por RUC, con quinientos comprobantes. | «S/ 50/mes por RUC · 500 comprobantes» |
-| 7 | [CÁM] Cierre | Soy Jaime, de EnCatalogo. Pruébalo siete días gratis, sin tarjeta. El link está en mi perfil. | «Probar 7 días gratis · encatalogo.pe» |
+**[0:06–0:18] EL PROBLEMA**
+VISUAL: CÁM.
+AUDIO: "Lo he visto en muchas tiendas: vendes, lo apuntas, cobras, y en la noche pasas todo a otro sistema para facturar. Al final del día, la caja no cuadra y el stock tampoco."
 
----
+**[0:18–0:22] TRES COSAS**
+AUDIO: "Con EnCatalogo eso se resuelve con tres cosas."
 
-## 2. «Tu tienda en el bolsillo» — App móvil
+**[0:22–0:40] UNO: UN SOLO FLUJO**
+TEXTO: "1 · VENDES, COBRAS Y FACTURAS". VISUAL: B-ROLL caja (POS).
+AUDIO: "Uno: vendes, cobras y facturas en el mismo flujo. Registras la venta en la caja y en ese momento se actualizan tres cosas: la caja, el inventario y el comprobante. No pasas datos de un sistema a otro."
 
-**Gancho:** la llamada a la tienda para saber cuánto se vendió.
+**[0:40–0:56] DOS: FACTURA ELECTRÓNICA**
+TEXTO: "2 · ACEPTADA POR SUNAT". VISUAL: B-ROLL factura con sello.
+AUDIO: "Dos: la factura electrónica sale aceptada por SUNAT, con el IGV de dieciocho por ciento ya calculado. Sin rehacer cuentas ni copiar montos."
 
-| # | Toma | Qué dices | En pantalla |
-|---|---|---|---|
-| 1 | [CÁM] Con el celular en la oreja, como llamando | «Oye, ¿cuánto vendimos hoy?»… Si así te enteras de tus ventas, quédate. | Texto: «¿Cuánto vendiste hoy?» |
-| 2 | [CÁM] Bajas el celular y lo muestras | Con la app de EnCatalogo tengo la tienda en el bolsillo. | — |
-| 3 | [B-ROLL] Ventas del día | Abro el celular y veo cuánto vendí hoy y cómo voy frente a ayer. Sin llamar a nadie. | Ventas de hoy · +% vs. ayer |
-| 4 | [B-ROLL] Ranking de productos | Veo qué productos se están moviendo más… | Los que más se mueven |
-| 5 | [B-ROLL] Alerta de stock | …y me avisa antes de quedarme sin talla. | «Reponer pronto» |
-| 6 | [CÁM] | Y si tienes varias tiendas, ves cada una y tu almacén, estés donde estés. | Miraflores · San Isidro · Almacén |
-| 7 | [CÁM] Cierre | Tu negocio bajo control, desde el celular. Pruébalo siete días gratis, sin tarjeta. | CTA |
+**[0:56–1:12] TRES: EL STOCK SE DESCUENTA SOLO**
+TEXTO: "3 · STOCK AL DÍA". VISUAL: B-ROLL stock por tienda.
+AUDIO: "Tres: como cada venta descuenta el stock, siempre sabes qué te queda en cada tienda y en tu almacén. Y el módulo de facturación cuesta cincuenta soles al mes por RUC, con quinientos comprobantes."
 
----
+**[1:12–1:24] LA LECCIÓN**
+TEXTO: "UN SOLO LUGAR"
+VISUAL: CÁM.
+AUDIO: "Para mí, la lección es simple: cada vez que copias un dato a mano, abres la puerta a un error. Si todo pasa en un solo lugar, la caja cuadra sola."
 
-## 3. «Pregúntale a tu negocio» — Asistente conectado a Claude
-
-**Gancho:** la tarde perdida en Excel.
-
-| # | Toma | Qué dices | En pantalla |
-|---|---|---|---|
-| 1 | [CÁM] | ¿Qué debo reponer esta semana? Antes, responder eso me tomaba una tarde entera con Excel. | Texto: «Una tarde en Excel» |
-| 2 | [CÁM] | Ahora se lo pregunto a mi asistente de EnCatalogo, que está conectado a Claude. | — |
-| 3 | [B-ROLL] Chat del asistente | Como trabaja con mi inventario y mis ventas, me responde con productos concretos: qué talla, en qué tienda y cuántas quedan. | Pregunta y respuesta en el chat |
-| 4 | [B-ROLL] Resumen semanal | También le pido un resumen de la semana, sin armar ningún reporte. | Resumen con ventas y productos |
-| 5 | [CÁM] | Ojo: yo sigo decidiendo. El asistente solo me ahorra buscar los números. | «Tú decides. La IA busca los números.» |
-| 6 | [CÁM] | Es un módulo de cincuenta soles al mes que se suma a tu plan. | «S/ 50/mes» |
-| 7 | [CÁM] Cierre | Pregúntale a tu negocio. Prueba EnCatalogo siete días gratis, sin tarjeta. | CTA · «Claude es una marca de Anthropic» |
+**[1:24–1:30] CIERRE**
+TEXTO: "7 DÍAS GRATIS · SIN TARJETA"
+AUDIO: "¿Tú todavía facturas a mano? Prueba EnCatalogo siete días gratis, sin tarjeta, en encatalogo.pe."
 
 ---
 
-## 4. «¿Cuánto cuesta de verdad?» — Precios
+## 2. Tu tienda en el bolsillo — App móvil e inventario
 
-**Gancho:** transparencia; responder la pregunta que todos hacen.
+**[0:00–0:06] GANCHO**
+TEXTO: "¿CUÁNTO VENDISTE HOY?"
+VISUAL: CÁM, con el celular en la oreja como llamando.
+AUDIO: "«Oye, ¿cuánto vendimos hoy?»… Si así te enteras de tus ventas, quédate un minuto."
 
-| # | Toma | Qué dices | En pantalla |
-|---|---|---|---|
-| 1 | [CÁM] | Siempre me preguntan cuánto cuesta EnCatalogo. Te lo digo en un minuto, sin letra chica. | Texto: «¿Cuánto cuesta?» |
-| 2 | [CÁM] Levantas un dedo | Un solo plan: ciento cincuenta soles al mes, con una tienda. | «S/ 150/mes · 1 tienda» |
-| 3 | [B-ROLL] Lista de lo incluido | Incluye catálogo, tienda online con tu propio enlace, caja, inventario, pedidos y el vendedor IA en WhatsApp. | Lista con checks |
-| 4 | [CÁM] | ¿Tienes más tiendas? Noventa soles por cada una. Y los almacenes son gratis. | «+S/ 90 por tienda · Almacenes S/ 0» |
-| 5 | [B-ROLL] Precio de la IA | La IA te cuesta veinte céntimos por cliente atendido cada treinta días. No cobramos por mensaje. | «S/ 0.20 por cliente / 30 días» |
-| 6 | [CÁM] | Si pagas el año son mil quinientos soles: dos meses gratis. Y sin permanencia, cancelas cuando quieras. | «S/ 1500/año · Sin permanencia» |
-| 7 | [CÁM] Cierre | Precios en soles, con IGV incluido. Y lo puedes probar siete días gratis, sin tarjeta. | CTA |
+**[0:06–0:16] EL PROBLEMA**
+VISUAL: CÁM, bajas el celular.
+AUDIO: "Si tienes una tienda, o varias, seguro te pasa: para saber cómo va el día tienes que llamar, esperar que te respondan y confiar en que el número esté bien."
 
----
+**[0:16–0:20] TRES COSAS**
+AUDIO: "Con la app de EnCatalogo ves tres cosas desde el celular."
 
-## 5. «No es para todos» — Para quién es
+**[0:20–0:38] UNO: VENTAS Y TENDENCIAS**
+TEXTO: "1 · VENTAS DE HOY". VISUAL: B-ROLL ventas del día y gráfico.
+AUDIO: "Uno: tus ventas. Cuánto vendiste hoy, cómo vas frente a ayer y qué productos se están moviendo más. Entiendes qué está funcionando sin abrir un Excel."
 
-**Gancho:** honestidad; decir para quién NO es.
+**[0:38–0:54] DOS: ALERTAS DE STOCK**
+TEXTO: "2 · ANTES DE QUEDARTE SIN TALLA". VISUAL: B-ROLL alerta "Reponer pronto".
+AUDIO: "Dos: tus quiebres de stock. La app te avisa antes de quedarte sin talla, para que repongas antes de perder la venta."
 
-| # | Toma | Qué dices | En pantalla |
-|---|---|---|---|
-| 1 | [CÁM] Serio, directo | Te voy a ser honesto: EnCatalogo no es para todos. | **No es para todos.** |
-| 2 | [CÁM] | Si cotizas cada trabajo a medida, no es para ti. Y si cierras tus ventas solo en persona, tampoco. | ✕ A medida · ✕ Solo en persona |
-| 3 | [CÁM] Cambio de tono, sonríes | Pero si vendes productos con precio y tus clientes te escriben por WhatsApp… | ✓ Productos con precio · ✓ WhatsApp |
-| 4 | [CÁM] | …si tienes catálogo, aunque sea en fotos, y quieres vender también en tienda física con caja… | ✓ Catálogo · ✓ Tienda física |
-| 5 | [B-ROLL] Todo conectado | …entonces sí: EnCatalogo ordena tu inventario, tu caja y tus ventas en un solo lugar. | Inventario · Caja · Ventas |
-| 6 | [CÁM] Cierre | ¿Te reconociste? Crea tu cuenta y pruébalo siete días gratis, sin tarjeta. | CTA «Crear mi cuenta» |
+**[0:54–1:12] TRES: CADA TIENDA Y TU ALMACÉN**
+TEXTO: "3 · POR TIENDA, ALMACÉN, TALLA Y COLOR". VISUAL: B-ROLL stock por sede.
+AUDIO: "Tres: el estado de cada tienda y de tu almacén, por talla y por color. Y si mueves mercadería entre sedes, sigues el traslado paso a paso: preparado, en camino, recibido."
 
----
+**[1:12–1:24] LA LECCIÓN**
+TEXTO: "LO QUE VES ES LO QUE HAY"
+VISUAL: CÁM.
+AUDIO: "La clave es que el inventario se actualiza solo cada vez que vendes, recibes, devuelves o trasladas. Lo que ves en el celular es lo que realmente hay."
 
-## 6. «Un día con EnCatalogo» — Vlog de un día
-
-**Gancho:** formato vlog; te grabas en distintos momentos del día. Funciona mejor si lo grabas de verdad en una tienda.
-
-| # | Toma | Qué dices | En pantalla |
-|---|---|---|---|
-| 1 | [CÁM] Mañana, antes de abrir | Te muestro cómo es un día en una tienda con EnCatalogo. Son las nueve, todavía no abrimos. | Reloj «9:00» |
-| 2 | [B-ROLL] App con ventas de ayer | Primero reviso desde el celular cómo cerramos ayer. | Resumen de ayer |
-| 3 | [B-ROLL] Alerta de talla | La app me avisa que en Miraflores se está acabando la talla M. Creo un traslado desde el almacén. | Alerta → traslado |
-| 4 | [CÁM] Mediodía | Mediodía. Un cliente escribe por WhatsApp… | Reloj «12:00» |
-| 5 | [B-ROLL] Chat de WhatsApp | …y el vendedor IA le manda fotos, tallas y precios con stock real. Paga por Yape y el pago se valida. | «Pago validado · Yape» |
-| 6 | [CÁM] Tarde, en la caja | Cuatro de la tarde. Vendo en caja: se descuenta el stock y la factura sale aceptada por SUNAT. | Reloj «16:00» |
-| 7 | [CÁM] Cierre del día | Seis de la tarde: llegó el traslado. Todo en un solo sistema. Pruébalo siete días gratis. | Reloj «18:00» · CTA |
+**[1:24–1:30] CIERRE**
+TEXTO: "7 DÍAS GRATIS"
+AUDIO: "¿Tú sabes cuánto vendiste hoy? Prueba EnCatalogo siete días gratis, sin tarjeta."
 
 ---
 
-## Texto para acompañar (todos)
+## 3. Pregúntale a tu negocio — Asistente conectado a Claude
 
-> Soy Jaime y estoy construyendo EnCatalogo.pe: inventario, caja, facturación y un vendedor IA en WhatsApp para marcas de retail peruanas. Pruébalo 7 días gratis, sin tarjeta 👉 encatalogo.pe
+**[0:00–0:06] GANCHO**
+TEXTO: "UNA TARDE EN EXCEL"
+VISUAL: CÁM.
+AUDIO: "¿Qué debo reponer esta semana? Antes, responder eso me tomaba una tarde entera con Excel."
 
-## Notas
-- Las cifras y precios salen de `producto.md`. Si algo cambia en la web, actualízalo aquí antes de grabar.
-- Los productos y montos de las pantallas (B-roll) son de ejemplo; si los usas, mantén la etiqueta «ilustrativo».
-- En el guion 3, cuando aparezca Claude en pantalla, deja visible «Claude es una marca de Anthropic».
+**[0:06–0:16] EL CAMBIO**
+VISUAL: CÁM.
+AUDIO: "Ahora se lo pregunto a mi asistente de EnCatalogo, que está conectado a Claude. Y te cuento tres cosas que puedes hacer con él."
+
+**[0:16–0:36] UNO: QUÉ REPONER**
+TEXTO: "1 · ¿QUÉ DEBO REPONER?". VISUAL: B-ROLL chat del asistente.
+AUDIO: "Uno: le preguntas qué reponer. Como trabaja con tu inventario y tus ventas reales, te responde con productos concretos: qué talla, en qué tienda y cuántas unidades quedan."
+
+**[0:36–0:54] DOS: RESUMEN DE RESULTADOS**
+TEXTO: "2 · RESUMEN SIN REPORTES". VISUAL: B-ROLL resumen semanal.
+AUDIO: "Dos: le pides un resumen de resultados. Cuánto vendiste y qué productos se están moviendo, sin armar ningún reporte."
+
+**[0:54–1:10] TRES: TÚ DECIDES**
+TEXTO: "3 · TÚ DECIDES". VISUAL: CÁM.
+AUDIO: "Tres, y para mí la más importante: tú sigues decidiendo. El asistente no compra ni cambia nada por ti; te ahorra el trabajo de buscar los números para que decidas más rápido."
+
+**[1:10–1:22] CUÁNTO CUESTA**
+TEXTO: "S/ 50 AL MES"
+VISUAL: CÁM.
+AUDIO: "Es un módulo de cincuenta soles al mes que se suma a tu plan de EnCatalogo."
+
+**[1:22–1:30] CIERRE**
+TEXTO: "PREGÚNTALE A TU NEGOCIO"
+AUDIO: "¿Qué le preguntarías primero a tu negocio? Pruébalo siete días gratis, sin tarjeta."
+Nota: dejar visible "Claude es una marca de Anthropic" en las pantallas del asistente.
+
+---
+
+## 4. ¿Cuánto cuesta de verdad? — Precios
+
+**[0:00–0:06] GANCHO**
+TEXTO: "¿CUÁNTO CUESTA?"
+VISUAL: CÁM.
+AUDIO: "Siempre me preguntan cuánto cuesta EnCatalogo. Te lo digo en un minuto y medio, sin letra chica."
+
+**[0:06–0:20] EL PLAN**
+TEXTO: "S/ 150 AL MES · 1 TIENDA". VISUAL: CÁM, levantas un dedo.
+AUDIO: "Hay un solo plan: ciento cincuenta soles al mes, con una tienda. Y precios en soles, con IGV incluido."
+
+**[0:20–0:23] TRES COSAS**
+AUDIO: "Para que no te sorprenda nada, tres cosas."
+
+**[0:23–0:40] UNO: QUÉ INCLUYE**
+TEXTO: "1 · TODO INCLUIDO". VISUAL: B-ROLL lista con checks.
+AUDIO: "Uno: qué incluye. Catálogo, tienda online con tu propio enlace, caja, inventario, pedidos y el vendedor IA en WhatsApp."
+
+**[0:40–0:56] DOS: SI CRECES**
+TEXTO: "2 · +S/ 90 POR TIENDA · ALMACENES GRATIS". VISUAL: B-ROLL tiendas.
+AUDIO: "Dos: si creces. Cada tienda extra cuesta noventa soles, y los almacenes son gratis. La IA cuesta veinte céntimos por cliente atendido cada treinta días; no cobramos por mensaje."
+
+**[0:56–1:12] TRES: LO OPCIONAL**
+TEXTO: "3 · MÓDULOS OPCIONALES". VISUAL: B-ROLL módulos.
+AUDIO: "Tres: lo opcional. Facturación electrónica, cincuenta soles al mes por RUC. El asistente conectado a Claude, cincuenta. Y un número de WhatsApp extra, treinta. Solo pagas lo que usas."
+
+**[1:12–1:24] AHORRO Y LIBERTAD**
+TEXTO: "S/ 1500 AL AÑO · SIN PERMANENCIA"
+VISUAL: CÁM.
+AUDIO: "Si pagas el año, son mil quinientos soles: dos meses gratis. Y sin permanencia: cancelas cuando quieras."
+
+**[1:24–1:30] CIERRE**
+TEXTO: "7 DÍAS GRATIS · SIN TARJETA"
+AUDIO: "¿Algo de esto no te quedó claro? Escríbeme. Y pruébalo siete días gratis, sin tarjeta."
+
+---
+
+## 5. No es para todos — Para quién es
+
+**[0:00–0:06] GANCHO**
+TEXTO: "NO ES PARA TODOS"
+VISUAL: CÁM, serio.
+AUDIO: "Te voy a ser honesto: EnCatalogo no es para todos. Y prefiero decírtelo antes de que lo pruebes."
+
+**[0:06–0:22] PARA QUIÉN NO**
+TEXTO: "✕ A MEDIDA · ✕ SOLO EN PERSONA". VISUAL: CÁM.
+AUDIO: "Si cotizas cada trabajo a medida, sin precios fijos, no es para ti. Y si cierras tus ventas solo en persona, tampoco. No quiero que pierdas tu tiempo."
+
+**[0:22–0:26] PARA QUIÉN SÍ**
+VISUAL: CÁM, cambio de tono, sonríes.
+AUDIO: "Pero sí es para ti si cumples estas tres cosas."
+
+**[0:26–0:42] UNO: PRODUCTOS Y WHATSAPP**
+TEXTO: "1 · PRODUCTOS CON PRECIO + WHATSAPP"
+AUDIO: "Uno: vendes productos con precio y tus clientes te escriben por WhatsApp. Ahí el vendedor IA responde con stock real, fotos y precios, y valida el pago de Yape, Plin o transferencia."
+
+**[0:42–0:58] DOS: TIENES CATÁLOGO**
+TEXTO: "2 · CATÁLOGO, AUNQUE SEA EN FOTOS". VISUAL: B-ROLL catálogo.
+AUDIO: "Dos: tienes catálogo, aunque sea en fotos. Lo subes desde Excel o con fotos del celular, sin saber de tecnología."
+
+**[0:58–1:12] TRES: TIENDA FÍSICA**
+TEXTO: "3 · TIENDA FÍSICA CON CAJA". VISUAL: B-ROLL caja.
+AUDIO: "Tres: quieres vender también en tienda física, con caja. Todo queda en un solo lugar: tu inventario, tu caja y tus ventas."
+
+**[1:12–1:24] LA LECCIÓN**
+VISUAL: CÁM.
+AUDIO: "Para mí, la mejor herramienta no es la que hace más cosas, sino la que encaja con cómo ya vendes."
+
+**[1:24–1:30] CIERRE**
+TEXTO: "¿TE RECONOCISTE?"
+AUDIO: "¿Te reconociste en los tres? Crea tu cuenta y pruébalo siete días gratis, sin tarjeta."
+
+---
+
+## 6. No es un chatbot, es tu vendedor — Vendedor IA en WhatsApp
+
+**[0:00–0:06] GANCHO**
+TEXTO: "¿TE DEJARON EN VISTO?"
+VISUAL: CÁM, mostrando el celular.
+AUDIO: "¿Te ha pasado que un cliente te pide precio por WhatsApp… y desaparece?"
+
+**[0:06–0:18] EL PROBLEMA**
+VISUAL: CÁM.
+AUDIO: "Te pregunta la talla, le mandas fotos, le das el precio… y te deja en visto. Contestar no es lo mismo que vender. Por eso el vendedor IA de EnCatalogo no es un chatbot."
+
+**[0:18–0:22] TRES DIFERENCIAS**
+AUDIO: "Te muestro tres diferencias."
+
+**[0:22–0:38] UNO: RECOMIENDA**
+TEXTO: "1 · PREGUNTA Y RECOMIENDA". VISUAL: B-ROLL chat.
+AUDIO: "Uno: un chatbot contesta lo que le preguntan. El vendedor pregunta para qué lo quiere y recomienda prendas de tu catálogo, con fotos, tallas y precios en el mismo chat, con stock real."
+
+**[0:38–0:54] DOS: COBRA**
+TEXTO: "2 · VALIDA EL PAGO". VISUAL: B-ROLL "Pago validado · Yape".
+AUDIO: "Dos: un chatbot te pasa el pago a ti. El vendedor valida el pago de Yape, Plin o transferencia."
+
+**[0:54–1:10] TRES: NO SE OLVIDA**
+TEXTO: "3 · LE VUELVE A ESCRIBIR". VISUAL: B-ROLL seguimiento.
+AUDIO: "Tres: un chatbot se olvida del cliente. El vendedor le vuelve a escribir al que dejó de responder. Y cuando no sabe algo, no inventa: te avisa para que intervengas tú."
+
+**[1:10–1:22] LOS NÚMEROS**
+TEXTO: "+2.700 CHATS ATENDIDOS POR LA IA"
+VISUAL: CÁM.
+AUDIO: "Ya lleva más de dos mil setecientos chats atendidos. Y pagas veinte céntimos por cliente atendido cada treinta días, sin cobro por mensaje."
+
+**[1:22–1:30] CIERRE**
+TEXTO: "7 DÍAS GRATIS · SIN TARJETA"
+AUDIO: "¿Cuántas ventas se te escapan en visto? Pruébalo siete días gratis, sin tarjeta."
