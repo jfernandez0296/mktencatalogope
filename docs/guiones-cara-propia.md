@@ -59,7 +59,7 @@ AUDIO: "«Oye, ¿cuánto vendimos hoy?»… Si así te enteras de tus ventas, qu
 
 **[0:06–0:16] EL PROBLEMA**
 VISUAL: CÁM, bajas el celular.
-AUDIO: "Si tienes una tienda, o varias, seguro te pasa: para saber cómo va el día tienes que llamar, esperar que te respondan y confiar en que el número esté bien."
+AUDIO: "Si tienes una tienda, o varias, seguro te pasa: para saber cómo va el día tienes que llamar, esperar que te respondan y confiar en que el número esté bien. Y si además quieres saber qué talla te falta, la llamada se hace más larga."
 
 **[0:16–0:20] TRES COSAS**
 AUDIO: "Con la app de EnCatalogo ves tres cosas desde el celular."
@@ -70,7 +70,7 @@ AUDIO: "Uno: tus ventas. Cuánto vendiste hoy, cómo vas frente a ayer y qué pr
 
 **[0:38–0:54] DOS: ALERTAS DE STOCK**
 TEXTO: "2 · ANTES DE QUEDARTE SIN TALLA". VISUAL: B-ROLL alerta "Reponer pronto".
-AUDIO: "Dos: tus quiebres de stock. La app te avisa antes de quedarte sin talla, para que repongas antes de perder la venta."
+AUDIO: "Dos: tus quiebres de stock. La app te avisa antes de quedarte sin talla, para que repongas antes de perder la venta. Porque el cliente que no encuentra su talla no vuelve a preguntar: se va a otra tienda."
 
 **[0:54–1:12] TRES: CADA TIENDA Y TU ALMACÉN**
 TEXTO: "3 · POR TIENDA, ALMACÉN, TALLA Y COLOR". VISUAL: B-ROLL stock por sede.
@@ -96,7 +96,7 @@ AUDIO: "¿Qué debo reponer esta semana? Antes, responder eso me tomaba una tard
 
 **[0:06–0:16] EL CAMBIO**
 VISUAL: CÁM.
-AUDIO: "Ahora se lo pregunto a mi asistente de EnCatalogo, que está conectado a Claude. Y te cuento tres cosas que puedes hacer con él."
+AUDIO: "Abría el reporte de ventas, después el inventario de cada tienda, cruzaba los dos y al final igual tenía dudas. Ahora se lo pregunto a mi asistente de EnCatalogo, que está conectado a Claude. Y te cuento tres cosas que puedes hacer con él."
 
 **[0:16–0:36] UNO: QUÉ REPONER**
 TEXTO: "1 · ¿QUÉ DEBO REPONER?". VISUAL: B-ROLL chat del asistente.
@@ -104,7 +104,7 @@ AUDIO: "Uno: le preguntas qué reponer. Como trabaja con tu inventario y tus ven
 
 **[0:36–0:54] DOS: RESUMEN DE RESULTADOS**
 TEXTO: "2 · RESUMEN SIN REPORTES". VISUAL: B-ROLL resumen semanal.
-AUDIO: "Dos: le pides un resumen de resultados. Cuánto vendiste y qué productos se están moviendo, sin armar ningún reporte."
+AUDIO: "Dos: le pides un resumen de resultados. Cuánto vendiste y qué productos se están moviendo, sin armar ningún reporte. Es como tener a alguien que ya revisó los números antes de que llegues a la tienda."
 
 **[0:54–1:10] TRES: TÚ DECIDES**
 TEXTO: "3 · TÚ DECIDES". VISUAL: CÁM.
@@ -113,7 +113,7 @@ AUDIO: "Tres, y para mí la más importante: tú sigues decidiendo. El asistente
 **[1:10–1:22] CUÁNTO CUESTA**
 TEXTO: "S/ 50 AL MES"
 VISUAL: CÁM.
-AUDIO: "Es un módulo de cincuenta soles al mes que se suma a tu plan de EnCatalogo."
+AUDIO: "Es un módulo de cincuenta soles al mes que se suma a tu plan de EnCatalogo. Y como usa los mismos datos de tu inventario, tus ventas y tus traslados, no tienes que cargar nada aparte."
 
 **[1:22–1:30] CIERRE**
 TEXTO: "PREGÚNTALE A TU NEGOCIO"
@@ -131,14 +131,14 @@ AUDIO: "Siempre me preguntan cuánto cuesta EnCatalogo. Te lo digo en un minuto 
 
 **[0:06–0:20] EL PLAN**
 TEXTO: "S/ 150 AL MES · 1 TIENDA". VISUAL: CÁM, levantas un dedo.
-AUDIO: "Hay un solo plan: ciento cincuenta soles al mes, con una tienda. Y precios en soles, con IGV incluido."
+AUDIO: "Hay un solo plan: ciento cincuenta soles al mes, con una tienda. No hay plan básico con funciones recortadas ni plan premium escondido. Y los precios son en soles, con IGV incluido."
 
 **[0:20–0:23] TRES COSAS**
 AUDIO: "Para que no te sorprenda nada, tres cosas."
 
 **[0:23–0:40] UNO: QUÉ INCLUYE**
 TEXTO: "1 · TODO INCLUIDO". VISUAL: B-ROLL lista con checks.
-AUDIO: "Uno: qué incluye. Catálogo, tienda online con tu propio enlace, caja, inventario, pedidos y el vendedor IA en WhatsApp."
+AUDIO: "Uno: qué incluye. Catálogo, tienda online con tu propio enlace, caja, inventario, pedidos y el vendedor IA en WhatsApp. Es decir, lo que necesitas para vender en tienda y por WhatsApp ya viene en el plan."
 
 **[0:40–0:56] DOS: SI CRECES**
 TEXTO: "2 · +S/ 90 POR TIENDA · ALMACENES GRATIS". VISUAL: B-ROLL tiendas.
@@ -155,7 +155,7 @@ AUDIO: "Si pagas el año, son mil quinientos soles: dos meses gratis. Y sin perm
 
 **[1:24–1:30] CIERRE**
 TEXTO: "7 DÍAS GRATIS · SIN TARJETA"
-AUDIO: "¿Algo de esto no te quedó claro? Escríbeme. Y pruébalo siete días gratis, sin tarjeta."
+AUDIO: "Antes de pagar nada, puedes probarlo con tu propio catálogo. ¿Algo de esto no te quedó claro? Escríbeme. Y pruébalo siete días gratis, sin tarjeta."
 
 ---
 
@@ -164,7 +164,7 @@ AUDIO: "¿Algo de esto no te quedó claro? Escríbeme. Y pruébalo siete días g
 **[0:00–0:06] GANCHO**
 TEXTO: "NO ES PARA TODOS"
 VISUAL: CÁM, serio.
-AUDIO: "Te voy a ser honesto: EnCatalogo no es para todos. Y prefiero decírtelo antes de que lo pruebes."
+AUDIO: "Te voy a ser honesto: EnCatalogo no es para todos. Y prefiero decírtelo antes de que lo pruebes, en vez de venderte algo que no te sirve."
 
 **[0:06–0:22] PARA QUIÉN NO**
 TEXTO: "✕ A MEDIDA · ✕ SOLO EN PERSONA". VISUAL: CÁM.
@@ -188,7 +188,7 @@ AUDIO: "Tres: quieres vender también en tienda física, con caja. Todo queda en
 
 **[1:12–1:24] LA LECCIÓN**
 VISUAL: CÁM.
-AUDIO: "Para mí, la mejor herramienta no es la que hace más cosas, sino la que encaja con cómo ya vendes."
+AUDIO: "Para mí, la mejor herramienta no es la que hace más cosas, sino la que encaja con cómo ya vendes. Si tus clientes ya te escriben por WhatsApp y ya tienes productos con precio, no tienes que cambiar tu forma de vender: solo ordenarla."
 
 **[1:24–1:30] CIERRE**
 TEXTO: "¿TE RECONOCISTE?"
@@ -205,7 +205,7 @@ AUDIO: "¿Te ha pasado que un cliente te pide precio por WhatsApp… y desaparec
 
 **[0:06–0:18] EL PROBLEMA**
 VISUAL: CÁM.
-AUDIO: "Te pregunta la talla, le mandas fotos, le das el precio… y te deja en visto. Contestar no es lo mismo que vender. Por eso el vendedor IA de EnCatalogo no es un chatbot."
+AUDIO: "Te pregunta la talla, le mandas fotos, le das el precio… y te deja en visto. No es que tu producto sea malo: es que contestar no es lo mismo que vender. Por eso el vendedor IA de EnCatalogo no es un chatbot."
 
 **[0:18–0:22] TRES DIFERENCIAS**
 AUDIO: "Te muestro tres diferencias."
@@ -216,7 +216,7 @@ AUDIO: "Uno: un chatbot contesta lo que le preguntan. El vendedor pregunta para 
 
 **[0:38–0:54] DOS: COBRA**
 TEXTO: "2 · VALIDA EL PAGO". VISUAL: B-ROLL "Pago validado · Yape".
-AUDIO: "Dos: un chatbot te pasa el pago a ti. El vendedor valida el pago de Yape, Plin o transferencia."
+AUDIO: "Dos: un chatbot te pasa el pago a ti, y tú tienes que revisar la captura. El vendedor valida el pago de Yape, Plin o transferencia, y la venta sigue sin que estés pegado al celular."
 
 **[0:54–1:10] TRES: NO SE OLVIDA**
 TEXTO: "3 · LE VUELVE A ESCRIBIR". VISUAL: B-ROLL seguimiento.
