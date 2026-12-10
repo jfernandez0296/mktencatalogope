@@ -12,7 +12,7 @@ DUR = 49.637
 def remap(t):  # tiempo del original → tiempo del video recortado
     return round((t - 1.3 if t < 6 else t - 6.1) / SPEED, 3)
 
-FIX = {"notas": "anotas", "sabe": "sabes", "Catálogo.": "EnCatalogo.", "catálogo.pe.": "encatalogo.pe"}
+FIX = {"Seguro": "¿Seguro", "pasado.": "pasado?", "notas": "anotas", "sabe": "sabes", "Catálogo.": "EnCatalogo.", "catálogo.pe.": "encatalogo.pe"}
 words = [w for w in json.load(open(os.path.join(HERE, "stt.json")))["words"] if w["type"] == "word"]
 W = []
 for i, w in enumerate(words):
@@ -64,7 +64,7 @@ CARDS = [
     dict(id="card-04", start=t_of("tres") - 0.1, end=t_of("por") - 0.15, kind="num", n="3", title="El cuaderno no cuadra", sub="Ni el Excel con lo que hay en tienda.", ic=icon("calculator", 60)),
     dict(id="card-05", start=t_of("por") - 0.05, end=t_of("cada") - 0.1, kind="brand"),
     dict(id="card-06", start=t_of("cada") - 0.05, end=t_of("ves") - 0.1, kind="stock"),
-    dict(id="card-07", start=t_of("ves") - 0.05, end=t_of("emites") - 0.1, kind="feat", kicker="APP MÓVIL", title="Qué tienes y qué te falta", sub="Desde el celular.", ic=icon("smartphone", 60)),
+    dict(id="card-07", start=t_of("ves") - 0.05, end=t_of("emites") - 0.1, kind="feat", kicker="APP MÓVIL", title="¿Qué tienes y qué te falta?", sub="Desde el celular.", ic=icon("smartphone", 60)),
     dict(id="card-08", start=t_of("emites") - 0.05, end=t_of("y", 3) - 0.05, kind="feat", kicker="CAJA", title="Comprobante en el momento", sub="Cada venta, en el mismo flujo.", ic=icon("receipt", 60)),
     dict(id="card-09", start=t_of("y", 3) - 0.05, end=t_of("y", 4) - 0.1, kind="wa"),
     dict(id="card-10", start=t_of("y", 4) - 0.05, end=t_of("pruébalo") - 0.1, kind="tech"),
