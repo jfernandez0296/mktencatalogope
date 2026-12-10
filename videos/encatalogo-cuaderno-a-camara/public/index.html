@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920">
+<title>EnCatalogo — cuaderno (a cámara)</title>
+<style>
+@font-face { font-family:"DM Serif Display"; font-weight:400; src:url("fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); font-display:block; }
+@font-face { font-family:"DM Serif Display"; font-weight:400; font-style:italic; src:url("fonts/dm-serif-display-latin-400-italic.woff2") format("woff2"); font-display:block; }
+@font-face { font-family:"Inter"; font-weight:400; src:url("fonts/inter-latin-400-normal.woff2") format("woff2"); font-display:block; }
+@font-face { font-family:"Inter"; font-weight:500; src:url("fonts/inter-latin-500-normal.woff2") format("woff2"); font-display:block; }
+@font-face { font-family:"Inter"; font-weight:600; src:url("fonts/inter-latin-600-normal.woff2") format("woff2"); font-display:block; }
+@font-face { font-family:"Inter"; font-weight:700; src:url("fonts/inter-latin-700-normal.woff2") format("woff2"); font-display:block; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0F0F10; font-family:"Inter","DM Serif Display",sans-serif; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.video-wrapper { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:hidden; }
+.video-wrapper video { width:100%; height:100%; object-fit:cover; }
+.grade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(15,15,16,.25) 0%, rgba(15,15,16,0) 30%, rgba(15,15,16,0) 52%, rgba(15,15,16,.45) 100%); }
+.brandbar { position:absolute; left:56px; top:110px; display:flex; align-items:center; gap:14px; padding:12px 24px 12px 14px; border-radius:999px; background:rgba(242,237,228,.94); font-size:30px; font-weight:700; color:#0F0F10; }
+.brandbar img { height:46px; }
+.card-host { position:absolute; pointer-events:none; }
+.card-host .card { position:relative; width:100%; height:100%; }
+.cap { position:absolute; left:0; width:1080px; top:1400px; text-align:center; visibility:hidden; opacity:0; }
+.cap span { display:inline-block; padding:12px 26px; border-radius:18px; background:rgba(15,15,16,.82); color:#fff; font-size:46px; font-weight:700; letter-spacing:-.01em; }
+.cap span i.w { font-style:normal; display:inline-block; margin:0 .16em; color:#FFFFFF; transform-origin:50% 70%; }
+.cap span i.w.hl { color:#D99873; }
+.flash { position:absolute; inset:0; background:#F2EDE4; opacity:0; pointer-events:none; }
+.video-wrapper { transform-origin:50% 42%; }
+
+.card-host .card .root.panel { position:absolute; inset:0; background:#FFFFFF; border:2px solid #E7DDD1; border-radius:36px;
+  box-shadow:0 24px 60px rgba(15,15,16,.28); padding:34px 40px; display:flex; gap:28px; color:#0F0F10; font-family:"Inter",sans-serif; }
+.card-host .card .root.row { align-items:center; }
+.card-host .card .root.col { flex-direction:column; justify-content:center; }
+.card-host .card .root.center { align-items:center; text-align:center; }
+.card-host .card .root.dark { background:#0F0F10; border-color:#0F0F10; color:#fff; flex-direction:column; gap:18px; }
+.card-host .card .grow { flex:1; min-width:0; }
+.card-host .card .ic { flex:none; width:112px; height:112px; border-radius:30px; background:#F2E6CE; display:flex; align-items:center; justify-content:center; }
+.card-host .card .ic.sm { width:96px; height:96px; border-radius:26px; }
+.card-host .card .k { font-size:24px; font-weight:700; letter-spacing:.13em; color:#A65353; }
+.card-host .card .t { font-family:"DM Serif Display",Georgia,serif; font-size:60px; line-height:1.04; margin-top:6px; }
+.card-host .card .t em { color:#A65353; }
+.card-host .card .s { font-size:30px; color:#57534E; margin-top:10px; line-height:1.3; }
+.card-host .card .num { flex:none; width:128px; height:128px; border-radius:64px; background:#0F0F10; color:#D99873;
+  font-family:"DM Serif Display",serif; font-size:92px; line-height:128px; text-align:center; }
+.card-host .card .logo { height:110px; }
+.card-host .card .badge-ok { display:inline-flex; align-items:center; gap:10px; margin-top:14px; padding:10px 20px; border-radius:999px; background:#E6F0E8; color:#3F7A4F; font-size:26px; font-weight:700; }
+.card-host .card .stockbox { flex:none; width:230px; padding:20px; border-radius:28px; background:#FAF9F5; border:2px solid #E7DDD1; text-align:center; position:relative; }
+.card-host .card .stockbox small { display:block; font-size:18px; font-weight:700; letter-spacing:.1em; color:#8A8178; }
+.card-host .card .stockbox b { display:block; font-family:"DM Serif Display",serif; font-weight:400; font-size:110px; line-height:1.05; }
+.card-host .card .stockbox .sale { position:absolute; top:-18px; right:-14px; padding:8px 16px; border-radius:999px; background:#A65353; color:#fff; font-size:22px; font-weight:700; }
+.card-host .card .wahead { display:flex; align-items:center; gap:14px; font-size:30px; }
+.card-host .card .wahead .wa { width:58px; height:58px; border-radius:29px; background:#25D366; display:flex; align-items:center; justify-content:center; }
+.card-host .card .wahead i { font-style:normal; color:#D99873; font-size:26px; }
+.card-host .card .wahead .moon { margin-left:auto; padding:8px 16px; border-radius:999px; background:rgba(217,152,115,.18); color:#D99873; font-size:20px; font-weight:700; }
+.card-host .card .bub { max-width:78%; padding:16px 22px; border-radius:24px; font-size:30px; }
+.card-host .card .bub.in { background:#2A2A2C; align-self:flex-start; border-top-left-radius:6px; }
+.card-host .card .bub.out { background:#F2E6CE; color:#0F0F10; align-self:flex-end; border-top-right-radius:6px; font-weight:600; }
+.card-host .card .chips { display:flex; gap:18px; margin-top:22px; }
+.card-host .card .chip { display:inline-flex; align-items:center; gap:12px; padding:16px 26px; border-radius:999px; background:#F2E6CE; font-size:30px; font-weight:600; }
+.card-host .card .root.cta { background:#F2EDE4; border:none; border-radius:0; box-shadow:none; gap:26px; }
+.card-host .card .cta .logo { height:200px; }
+.card-host .card .cta .t { font-size:104px; }
+.card-host .card .cta .btn { padding:26px 60px; border-radius:999px; background:#0F0F10; color:#fff; font-size:44px; font-weight:600; }
+.card-host .card .cta .url { font-size:40px; font-weight:700; color:#A65353; letter-spacing:.02em; }
+
+</style></head><body>
+<div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="49.637" data-fps="30" data-width="1080" data-height="1920">
+  <div class="video-wrapper" id="video-wrap"><video id="bg-video" src="input-video.mp4" muted playsinline data-start="0" data-duration="49.637" data-track-index="1"></video></div>
+  <audio id="source-audio" src="input-video.mp4" data-start="0" data-duration="49.637" data-track-index="10" data-volume="1"></audio>
+  <audio id="music-bed" src="musica.wav" data-start="0" data-duration="49.637" data-track-index="11" data-volume="0.18"></audio>
+  <audio id="sfx" src="sfx.wav" data-start="0" data-duration="49.637" data-track-index="12" data-volume="0.5"></audio>
+  <div class="grade"></div>
+  <div class="flash" id="flash"></div>
+  <div class="brandbar clip" id="brandbar" data-start="0" data-duration="43.532" data-track-index="4"><img src="img/encatalogo-logo.svg" alt="">EnCatalogo.pe</div>
+    <div class="card-host clip" data-card-id="card-01" data-start="0.25" data-duration="3.65" data-track-index="2" style="left:60px;top:230px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-01"><div class="root panel row"><div class="ic"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div><div><div class="k">¿TODAVÍA ANOTAS EN UN CUADERNO?</div><div class="t">Escúchame <em>un minuto</em></div></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-02" data-start="5.845" data-duration="3.187" data-track-index="3" style="left:60px;top:230px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-02"><div class="root panel row"><div class="num">1</div><div class="grow"><div class="t">¿Me queda la talla?</div><div class="s">El cliente pregunta y no sabes si hay.</div></div><div class="ic sm"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
+</svg></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-03" data-start="9.082" data-duration="4.677" data-track-index="2" style="left:60px;top:230px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-03"><div class="root panel row"><div class="num">2</div><div class="grow"><div class="t">Chats hasta la medianoche</div><div class="s">Y aun así se escapan ventas.</div></div><div class="ic sm"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" />
+</svg></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-04" data-start="13.809" data-duration="6.005" data-track-index="3" style="left:60px;top:230px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-04"><div class="root panel row"><div class="num">3</div><div class="grow"><div class="t">El cuaderno no cuadra</div><div class="s">Ni el Excel con lo que hay en tienda.</div></div><div class="ic sm"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-05" data-start="19.914" data-duration="2.586" data-track-index="2" style="left:60px;top:230px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-05"><div class="root panel col center"><img class="logo" src="img/encatalogo-logo.svg" alt=""><div class="t">Por eso creamos <em>EnCatalogo</em></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-06" data-start="22.55" data-duration="3.859" data-track-index="3" style="left:60px;top:230px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-06"><div class="root panel row"><div class="grow"><div class="k">INVENTARIO</div><div class="t">Cada venta descuenta tu stock</div><div class="badge-ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3F7A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="12" cy="12" r="10" />
+  <path d="m9 12 2 2 4-4" />
+</svg> Automático</div></div><div class="stockbox"><small>STOCK · TALLA M</small><b id="card-06-n">24</b><span class="sale">−1 venta</span></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-07" data-start="26.459" data-duration="3.041" data-track-index="2" style="left:60px;top:230px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-07"><div class="root panel row"><div class="ic"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" />
+</svg></div><div class="grow"><div class="k">APP MÓVIL</div><div class="t">¿Qué tienes y qué te falta?</div><div class="s">Desde el celular.</div></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-08" data-start="29.55" data-duration="1.855" data-track-index="3" style="left:60px;top:230px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-08"><div class="root panel row"><div class="ic"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+  <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+  <path d="M12 17.5v-11" />
+</svg></div><div class="grow"><div class="k">CAJA</div><div class="t">Comprobante en el momento</div><div class="s">Cada venta, en el mismo flujo.</div></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-09" data-start="31.405" data-duration="5.822" data-track-index="2" style="left:60px;top:210px;width:960px;height:370px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-09"><div class="root panel dark"><div class="wahead"><span class="wa"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="#fff"/></svg></span><b>Vendedor IA</b><i>en WhatsApp</i><span class="moon">Responde incluso de noche</span></div><div class="bub in">¿Tienes la blusa en talla M?</div><div class="bub out">Sí, quedan 4 · S/ 89 ✓</div></div></div></div>
+  <div class="card-host clip" data-card-id="card-10" data-start="37.277" data-duration="6.205" data-track-index="3" style="left:60px;top:230px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-10"><div class="root panel col"><div class="k">SIN SABER DE TECNOLOGÍA</div><div class="t">Sube tus productos</div><div class="chips"><span class="chip c1"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg> Desde Excel</span><span class="chip c2"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" />
+</svg> Fotos del celular</span></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-11" data-start="43.532" data-duration="6.105" data-track-index="2" style="left:0px;top:0px;width:1080px;height:1920px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-11"><div class="root panel col center cta"><img class="logo" src="img/encatalogo-logo.svg" alt=""><div class="t">Pruébalo <em>7 días gratis</em></div><div class="btn">Sin tarjeta</div><div class="url">encatalogo.pe</div></div></div></div>
+    <div class="cap" id="cap0"><span><i id="w0_0" class="w">Si</i> <i id="w0_1" class="w">todavía</i> <i id="w0_2" class="w">anotas</i> <i id="w0_3" class="w">tus</i></span></div>
+  <div class="cap" id="cap1"><span><i id="w1_0" class="w">ventas</i> <i id="w1_1" class="w">en</i> <i id="w1_2" class="w">un</i> <i id="w1_3" class="w hl">cuaderno,</i></span></div>
+  <div class="cap" id="cap2"><span><i id="w2_0" class="w">escúchame</i> <i id="w2_1" class="w">un</i> <i id="w2_2" class="w">minuto.</i></span></div>
+  <div class="cap" id="cap3"><span><i id="w3_0" class="w">¿Seguro</i> <i id="w3_1" class="w">te</i> <i id="w3_2" class="w">ha</i> <i id="w3_3" class="w">pasado?</i></span></div>
+  <div class="cap" id="cap4"><span><i id="w4_0" class="w">Uno,</i></span></div>
+  <div class="cap" id="cap5"><span><i id="w5_0" class="w">un</i> <i id="w5_1" class="w">cliente</i> <i id="w5_2" class="w">te</i> <i id="w5_3" class="w">pide</i></span></div>
+  <div class="cap" id="cap6"><span><i id="w6_0" class="w">una</i> <i id="w6_1" class="w hl">talla</i> <i id="w6_2" class="w">y</i> <i id="w6_3" class="w">no</i></span></div>
+  <div class="cap" id="cap7"><span><i id="w7_0" class="w">sabes</i> <i id="w7_1" class="w">si</i> <i id="w7_2" class="w">te</i> <i id="w7_3" class="w">queda.</i></span></div>
+  <div class="cap" id="cap8"><span><i id="w8_0" class="w">Dos,</i></span></div>
+  <div class="cap" id="cap9"><span><i id="w9_0" class="w">respondes</i> <i id="w9_1" class="w">chats</i> <i id="w9_2" class="w">hasta</i> <i id="w9_3" class="w">la</i></span></div>
+  <div class="cap" id="cap10"><span><i id="w10_0" class="w hl">medianoche</i> <i id="w10_1" class="w">y</i> <i id="w10_2" class="w">aun</i> <i id="w10_3" class="w">así</i></span></div>
+  <div class="cap" id="cap11"><span><i id="w11_0" class="w">se</i> <i id="w11_1" class="w">te</i> <i id="w11_2" class="w">escapan</i> <i id="w11_3" class="w">las</i></span></div>
+  <div class="cap" id="cap12"><span><i id="w12_0" class="w">ventas.</i></span></div>
+  <div class="cap" id="cap13"><span><i id="w13_0" class="w">Tres,</i></span></div>
+  <div class="cap" id="cap14"><span><i id="w14_0" class="w">el</i> <i id="w14_1" class="w">cuaderno</i> <i id="w14_2" class="w">o</i> <i id="w14_3" class="w">el</i></span></div>
+  <div class="cap" id="cap15"><span><i id="w15_0" class="w hl">Excel</i> <i id="w15_1" class="w">nunca</i> <i id="w15_2" class="w">cuadra</i> <i id="w15_3" class="w">con</i></span></div>
+  <div class="cap" id="cap16"><span><i id="w16_0" class="w">lo</i> <i id="w16_1" class="w">que</i> <i id="w16_2" class="w">tienes</i> <i id="w16_3" class="w">en</i></span></div>
+  <div class="cap" id="cap17"><span><i id="w17_0" class="w">tienda</i> <i id="w17_1" class="w">o</i> <i id="w17_2" class="w">te</i> <i id="w17_3" class="w">demoras</i></span></div>
+  <div class="cap" id="cap18"><span><i id="w18_0" class="w">demasiado.</i></span></div>
+  <div class="cap" id="cap19"><span><i id="w19_0" class="w">Por</i> <i id="w19_1" class="w">eso</i> <i id="w19_2" class="w">es</i> <i id="w19_3" class="w">que</i></span></div>
+  <div class="cap" id="cap20"><span><i id="w20_0" class="w">hemos</i> <i id="w20_1" class="w">creado</i> <i id="w20_2" class="w hl">EnCatalogo.</i></span></div>
+  <div class="cap" id="cap21"><span><i id="w21_0" class="w">Cada</i> <i id="w21_1" class="w">venta</i> <i id="w21_2" class="w">descuenta</i> <i id="w21_3" class="w">tu</i></span></div>
+  <div class="cap" id="cap22"><span><i id="w22_0" class="w hl">stock</i> <i id="w22_1" class="w">solamente</i> <i id="w22_2" class="w">de</i> <i id="w22_3" class="w">forma</i></span></div>
+  <div class="cap" id="cap23"><span><i id="w23_0" class="w hl">automática.</i></span></div>
+  <div class="cap" id="cap24"><span><i id="w24_0" class="w">Ves</i> <i id="w24_1" class="w">desde</i> <i id="w24_2" class="w">el</i> <i id="w24_3" class="w hl">celular</i></span></div>
+  <div class="cap" id="cap25"><span><i id="w25_0" class="w">qué</i> <i id="w25_1" class="w">tienes</i> <i id="w25_2" class="w">y</i> <i id="w25_3" class="w">qué</i></span></div>
+  <div class="cap" id="cap26"><span><i id="w26_0" class="w">te</i> <i id="w26_1" class="w">falta.</i></span></div>
+  <div class="cap" id="cap27"><span><i id="w27_0" class="w">Emites</i> <i id="w27_1" class="w">tu</i> <i id="w27_2" class="w hl">boleta</i> <i id="w27_3" class="w">en</i></span></div>
+  <div class="cap" id="cap28"><span><i id="w28_0" class="w">el</i> <i id="w28_1" class="w">momento</i> <i id="w28_2" class="w">y</i> <i id="w28_3" class="w">un</i></span></div>
+  <div class="cap" id="cap29"><span><i id="w29_0" class="w">vendedor</i> <i id="w29_1" class="w">con</i> <i id="w29_2" class="w hl">IA</i> <i id="w29_3" class="w">responde</i></span></div>
+  <div class="cap" id="cap30"><span><i id="w30_0" class="w">tu</i> <i id="w30_1" class="w hl">WhatsApp</i> <i id="w30_2" class="w">con</i> <i id="w30_3" class="w">tus</i></span></div>
+  <div class="cap" id="cap31"><span><i id="w31_0" class="w">precios</i> <i id="w31_1" class="w">reales,</i></span></div>
+  <div class="cap" id="cap32"><span><i id="w32_0" class="w">incluso</i> <i id="w32_1" class="w">cuando</i> <i id="w32_2" class="w">duermes.</i></span></div>
+  <div class="cap" id="cap33"><span><i id="w33_0" class="w">Y</i> <i id="w33_1" class="w">no</i> <i id="w33_2" class="w">necesitas</i> <i id="w33_3" class="w">saber</i></span></div>
+  <div class="cap" id="cap34"><span><i id="w34_0" class="w">de</i> <i id="w34_1" class="w hl">tecnología.</i></span></div>
+  <div class="cap" id="cap35"><span><i id="w35_0" class="w">Subes</i> <i id="w35_1" class="w">tus</i> <i id="w35_2" class="w">productos</i> <i id="w35_3" class="w">desde</i></span></div>
+  <div class="cap" id="cap36"><span><i id="w36_0" class="w hl">Excel</i> <i id="w36_1" class="w">o</i> <i id="w36_2" class="w">con</i> <i id="w36_3" class="w">fotos</i></span></div>
+  <div class="cap" id="cap37"><span><i id="w37_0" class="w">del</i> <i id="w37_1" class="w hl">celular.</i></span></div>
+  <div class="cap" id="cap38"><span><i id="w38_0" class="w">Pruébalo</i> <i id="w38_1" class="w hl">7</i> <i id="w38_2" class="w">días</i> <i id="w38_3" class="w hl">gratis</i></span></div>
+  <div class="cap" id="cap39"><span><i id="w39_0" class="w">sin</i> <i id="w39_1" class="w hl">tarjeta</i> <i id="w39_2" class="w">en</i> <i id="w39_3" class="w">encatalogo.pe</i></span></div>
+  <script src="vendor/gsap.min.js"></script>
+  <script>
+  (function () {
+    const tl = window.gsap.timeline({ paused: true });
+    const capShow = (sel, a, b) => {
+      tl.fromTo(sel, { autoAlpha:0, y:10, scale:.96 }, { autoAlpha:1, y:0, scale:1, duration:.15, ease:"back.out(2)" }, Math.max(0, a - .04));
+      tl.set(sel, { autoAlpha:0 }, b);
+    };
+    tl.fromTo("#brandbar", { opacity:0, y:-20 }, { opacity:1, y:0, duration:.5, ease:"power3.out" }, 0.1);
+        tl.set('.card-host[data-card-id="card-01"]', { visibility:'visible' }, 0.25);
+    tl.fromTo('.card-host[data-card-id="card-01"]', { opacity:0, y:-60, scale:.92, rotation:-1.5 }, { opacity:1, y:0, scale:1, rotation:0, duration:.5, ease:'back.out(1.7)' }, 0.25);
+    tl.to('.card-host[data-card-id="card-01"]', { opacity:0, y:-20, duration:.25, ease:'power2.in' }, 3.65);
+    tl.set('.card-host[data-card-id="card-01"]', { visibility:'hidden' }, 3.9);
+    tl.set('.card-host[data-card-id="card-02"]', { visibility:'visible' }, 5.845);
+    tl.fromTo('.card-host[data-card-id="card-02"]', { opacity:0, y:-60, scale:.92, rotation:-1.5 }, { opacity:1, y:0, scale:1, rotation:0, duration:.5, ease:'back.out(1.7)' }, 5.845);
+    tl.to('.card-host[data-card-id="card-02"]', { opacity:0, y:-20, duration:.25, ease:'power2.in' }, 8.782);
+    tl.set('.card-host[data-card-id="card-02"]', { visibility:'hidden' }, 9.032);
+    tl.set('.card-host[data-card-id="card-03"]', { visibility:'visible' }, 9.082);
+    tl.fromTo('.card-host[data-card-id="card-03"]', { opacity:0, y:-60, scale:.92, rotation:-1.5 }, { opacity:1, y:0, scale:1, rotation:0, duration:.5, ease:'back.out(1.7)' }, 9.082);
+    tl.to('.card-host[data-card-id="card-03"]', { opacity:0, y:-20, duration:.25, ease:'power2.in' }, 13.509);
+    tl.set('.card-host[data-card-id="card-03"]', { visibility:'hidden' }, 13.759);
+    tl.set('.card-host[data-card-id="card-04"]', { visibility:'visible' }, 13.809);
+    tl.fromTo('.card-host[data-card-id="card-04"]', { opacity:0, y:-60, scale:.92, rotation:-1.5 }, { opacity:1, y:0, scale:1, rotation:0, duration:.5, ease:'back.out(1.7)' }, 13.809);
+    tl.to('.card-host[data-card-id="card-04"]', { opacity:0, y:-20, duration:.25, ease:'power2.in' }, 19.564);
+    tl.set('.card-host[data-card-id="card-04"]', { visibility:'hidden' }, 19.814);
+    tl.set('.card-host[data-card-id="card-05"]', { visibility:'visible' }, 19.914);
+    tl.fromTo('.card-host[data-card-id="card-05"]', { opacity:0, y:-60, scale:.92, rotation:-1.5 }, { opacity:1, y:0, scale:1, rotation:0, duration:.5, ease:'back.out(1.7)' }, 19.914);
+    tl.to('.card-host[data-card-id="card-05"]', { opacity:0, y:-20, duration:.25, ease:'power2.in' }, 22.25);
+    tl.set('.card-host[data-card-id="card-05"]', { visibility:'hidden' }, 22.5);
+    tl.set('.card-host[data-card-id="card-06"]', { visibility:'visible' }, 22.55);
+    tl.fromTo('.card-host[data-card-id="card-06"]', { opacity:0, y:-60, scale:.92, rotation:-1.5 }, { opacity:1, y:0, scale:1, rotation:0, duration:.5, ease:'back.out(1.7)' }, 22.55);
+    tl.to('.card-host[data-card-id="card-06"]', { opacity:0, y:-20, duration:.25, ease:'power2.in' }, 26.159);
+    tl.set('.card-host[data-card-id="card-06"]', { visibility:'hidden' }, 26.409);
+    tl.set('.card-host[data-card-id="card-07"]', { visibility:'visible' }, 26.459);
+    tl.fromTo('.card-host[data-card-id="card-07"]', { opacity:0, y:-60, scale:.92, rotation:-1.5 }, { opacity:1, y:0, scale:1, rotation:0, duration:.5, ease:'back.out(1.7)' }, 26.459);
+    tl.to('.card-host[data-card-id="card-07"]', { opacity:0, y:-20, duration:.25, ease:'power2.in' }, 29.25);
+    tl.set('.card-host[data-card-id="card-07"]', { visibility:'hidden' }, 29.5);
+    tl.set('.card-host[data-card-id="card-08"]', { visibility:'visible' }, 29.55);
+    tl.fromTo('.card-host[data-card-id="card-08"]', { opacity:0, y:-60, scale:.92, rotation:-1.5 }, { opacity:1, y:0, scale:1, rotation:0, duration:.5, ease:'back.out(1.7)' }, 29.55);
+    tl.to('.card-host[data-card-id="card-08"]', { opacity:0, y:-20, duration:.25, ease:'power2.in' }, 31.155);
+    tl.set('.card-host[data-card-id="card-08"]', { visibility:'hidden' }, 31.405);
+    tl.set('.card-host[data-card-id="card-09"]', { visibility:'visible' }, 31.405);
+    tl.fromTo('.card-host[data-card-id="card-09"]', { opacity:0, y:-60, scale:.92, rotation:-1.5 }, { opacity:1, y:0, scale:1, rotation:0, duration:.5, ease:'back.out(1.7)' }, 31.405);
+    tl.to('.card-host[data-card-id="card-09"]', { opacity:0, y:-20, duration:.25, ease:'power2.in' }, 36.977);
+    tl.set('.card-host[data-card-id="card-09"]', { visibility:'hidden' }, 37.227);
+    tl.set('.card-host[data-card-id="card-10"]', { visibility:'visible' }, 37.277);
+    tl.fromTo('.card-host[data-card-id="card-10"]', { opacity:0, y:-60, scale:.92, rotation:-1.5 }, { opacity:1, y:0, scale:1, rotation:0, duration:.5, ease:'back.out(1.7)' }, 37.277);
+    tl.to('.card-host[data-card-id="card-10"]', { opacity:0, y:-20, duration:.25, ease:'power2.in' }, 43.232);
+    tl.set('.card-host[data-card-id="card-10"]', { visibility:'hidden' }, 43.482);
+    tl.set('.card-host[data-card-id="card-11"]', { visibility:'visible' }, 43.532);
+    tl.fromTo('.card-host[data-card-id="card-11"]', { opacity:0 }, { opacity:1, duration:.5, ease:'power2.out' }, 43.532);
+    tl.to('#video-wrap', { scale:1.180, duration:.18, ease:'power3.out' }, 0.25);
+    tl.to('#video-wrap', { scale:1.120, duration:.35, ease:'power2.inOut' }, 0.430);
+    tl.to('#video-wrap', { scale:1.160, duration:4.995, ease:'none' }, 0.800);
+    tl.to('#video-wrap', { scale:1.060, duration:.18, ease:'power3.out' }, 5.845);
+    tl.to('#video-wrap', { scale:1.000, duration:.35, ease:'power2.inOut' }, 6.025);
+    tl.to('#video-wrap', { scale:1.040, duration:2.637, ease:'none' }, 6.395);
+    tl.to('#video-wrap', { scale:1.180, duration:.18, ease:'power3.out' }, 9.082);
+    tl.to('#video-wrap', { scale:1.120, duration:.35, ease:'power2.inOut' }, 9.262);
+    tl.to('#video-wrap', { scale:1.160, duration:4.127, ease:'none' }, 9.632);
+    tl.to('#video-wrap', { scale:1.060, duration:.18, ease:'power3.out' }, 13.809);
+    tl.to('#video-wrap', { scale:1.000, duration:.35, ease:'power2.inOut' }, 13.989);
+    tl.to('#video-wrap', { scale:1.040, duration:5.505, ease:'none' }, 14.359);
+    tl.to('#video-wrap', { scale:1.180, duration:.18, ease:'power3.out' }, 19.914);
+    tl.to('#video-wrap', { scale:1.120, duration:.35, ease:'power2.inOut' }, 20.094);
+    tl.to('#video-wrap', { scale:1.160, duration:2.036, ease:'none' }, 20.464);
+    tl.to('#video-wrap', { scale:1.060, duration:.18, ease:'power3.out' }, 22.55);
+    tl.to('#video-wrap', { scale:1.000, duration:.35, ease:'power2.inOut' }, 22.730);
+    tl.to('#video-wrap', { scale:1.040, duration:3.309, ease:'none' }, 23.100);
+    tl.to('#video-wrap', { scale:1.180, duration:.18, ease:'power3.out' }, 26.459);
+    tl.to('#video-wrap', { scale:1.120, duration:.35, ease:'power2.inOut' }, 26.639);
+    tl.to('#video-wrap', { scale:1.160, duration:2.491, ease:'none' }, 27.009);
+    tl.to('#video-wrap', { scale:1.060, duration:.18, ease:'power3.out' }, 29.55);
+    tl.to('#video-wrap', { scale:1.000, duration:.35, ease:'power2.inOut' }, 29.730);
+    tl.to('#video-wrap', { scale:1.040, duration:1.255, ease:'none' }, 30.100);
+    tl.to('#video-wrap', { scale:1.180, duration:.18, ease:'power3.out' }, 31.405);
+    tl.to('#video-wrap', { scale:1.120, duration:.35, ease:'power2.inOut' }, 31.585);
+    tl.to('#video-wrap', { scale:1.160, duration:5.272, ease:'none' }, 31.955);
+    tl.to('#video-wrap', { scale:1.060, duration:.18, ease:'power3.out' }, 37.277);
+    tl.to('#video-wrap', { scale:1.000, duration:.35, ease:'power2.inOut' }, 37.457);
+    tl.to('#video-wrap', { scale:1.040, duration:5.655, ease:'none' }, 37.827);
+    tl.fromTo('#flash', { opacity:0 }, { opacity:.85, duration:.08 }, 19.834); tl.to('#flash', { opacity:0, duration:.35, ease:'power2.out' }, 19.914);
+    tl.fromTo('.card[data-card-id="card-01"] .ic', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.4,ease:'back.out(1.8)'}, 0.4);
+    tl.fromTo('.card[data-card-id="card-01"] .k', {opacity:0,y:16}, {opacity:1,y:0,duration:.4,ease:'power3.out'}, 0.5);
+    tl.fromTo('.card[data-card-id="card-01"] .t', {opacity:0,y:24}, {opacity:1,y:0,duration:.5,ease:'power3.out'}, 0.7);
+    tl.fromTo('.card[data-card-id="card-02"] .num', {opacity:0,scale:.5,rotation:-8}, {opacity:1,scale:1,rotation:0,duration:.45,ease:'back.out(2)'}, 5.945);
+    tl.fromTo('.card[data-card-id="card-02"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 6.095);
+    tl.fromTo('.card[data-card-id="card-02"] .s', {opacity:0,y:14}, {opacity:1,y:0,duration:.4,ease:'power2.out'}, 6.345);
+    tl.fromTo('.card[data-card-id="card-02"] .ic', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(1.8)'}, 6.445);
+    tl.fromTo('.card[data-card-id="card-03"] .num', {opacity:0,scale:.5,rotation:-8}, {opacity:1,scale:1,rotation:0,duration:.45,ease:'back.out(2)'}, 9.182);
+    tl.fromTo('.card[data-card-id="card-03"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 9.332);
+    tl.fromTo('.card[data-card-id="card-03"] .s', {opacity:0,y:14}, {opacity:1,y:0,duration:.4,ease:'power2.out'}, 9.582);
+    tl.fromTo('.card[data-card-id="card-03"] .ic', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(1.8)'}, 9.682);
+    tl.fromTo('.card[data-card-id="card-04"] .num', {opacity:0,scale:.5,rotation:-8}, {opacity:1,scale:1,rotation:0,duration:.45,ease:'back.out(2)'}, 13.909);
+    tl.fromTo('.card[data-card-id="card-04"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 14.059);
+    tl.fromTo('.card[data-card-id="card-04"] .s', {opacity:0,y:14}, {opacity:1,y:0,duration:.4,ease:'power2.out'}, 14.309);
+    tl.fromTo('.card[data-card-id="card-04"] .ic', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(1.8)'}, 14.409);
+    tl.fromTo('.card[data-card-id="card-05"] .logo', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.5,ease:'back.out(1.6)'}, 20.014);
+    tl.fromTo('.card[data-card-id="card-05"] .t', {opacity:0,y:20}, {opacity:1,y:0,duration:.45,ease:'power3.out'}, 20.264);
+    tl.fromTo('.card[data-card-id="card-06"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 22.65);
+    tl.fromTo('.card[data-card-id="card-06"] .sale', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(2)'}, 23.45);
+    tl.fromTo('.card[data-card-id="card-06"] .badge-ok', {opacity:0,y:12}, {opacity:1,y:0,duration:.35,ease:'power2.out'}, 25.441);
+    tl.fromTo('.card[data-card-id="card-07"] .ic', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(1.8)'}, 26.559);
+    tl.fromTo('.card[data-card-id="card-07"] .k', {opacity:0,y:12}, {opacity:1,y:0,duration:.35,ease:'power2.out'}, 26.659);
+    tl.fromTo('.card[data-card-id="card-07"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 26.759);
+    tl.fromTo('.card[data-card-id="card-07"] .s', {opacity:0,y:12}, {opacity:1,y:0,duration:.35,ease:'power2.out'}, 27.009);
+    tl.fromTo('.card[data-card-id="card-08"] .ic', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(1.8)'}, 29.65);
+    tl.fromTo('.card[data-card-id="card-08"] .k', {opacity:0,y:12}, {opacity:1,y:0,duration:.35,ease:'power2.out'}, 29.75);
+    tl.fromTo('.card[data-card-id="card-08"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 29.85);
+    tl.fromTo('.card[data-card-id="card-08"] .s', {opacity:0,y:12}, {opacity:1,y:0,duration:.35,ease:'power2.out'}, 30.1);
+    tl.fromTo('.card[data-card-id="card-09"] .bub.in', {opacity:0,y:20}, {opacity:1,y:0,duration:.35,ease:'back.out(1.6)'}, 31.605);
+    tl.fromTo('.card[data-card-id="card-09"] .bub.out', {opacity:0,y:20}, {opacity:1,y:0,duration:.35,ease:'back.out(1.6)'}, 33.955);
+    tl.fromTo('.card[data-card-id="card-09"] .moon', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(2)'}, 36.264);
+    tl.fromTo('.card[data-card-id="card-10"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 37.377);
+    tl.fromTo('.card[data-card-id="card-10"] .chip.c1', {opacity:0,scale:.7}, {opacity:1,scale:1,duration:.35,ease:'back.out(2)'}, 40.573);
+    tl.fromTo('.card[data-card-id="card-10"] .chip.c2', {opacity:0,scale:.7}, {opacity:1,scale:1,duration:.35,ease:'back.out(2)'}, 41.3);
+    tl.fromTo('.card[data-card-id="card-11"] .logo', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.5,ease:'back.out(1.6)'}, 43.632);
+    tl.fromTo('.card[data-card-id="card-11"] .t', {opacity:0,y:24}, {opacity:1,y:0,duration:.5,ease:'power3.out'}, 43.832);
+    tl.fromTo('.card[data-card-id="card-11"] .btn', {opacity:0,scale:.7}, {opacity:1,scale:1,duration:.45,ease:'back.out(1.8)'}, 44.791);
+    tl.fromTo('.card[data-card-id="card-11"] .url', {opacity:0,y:12}, {opacity:1,y:0,duration:.4,ease:'power2.out'}, 45.718);
+    (() => { const o={v:24}; tl.to(o, { v:23, duration:.3, onUpdate:()=>{ const el=document.getElementById('card-06-n'); if(el) el.textContent=Math.round(o.v); } }, 23.55); })();
+        tl.to("#w0_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 0.327); tl.to("#w0_0", { color:"#FFFFFF", scale:1, duration:.12 }, 0.427);
+    tl.to("#w0_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 0.436); tl.to("#w0_1", { color:"#FFFFFF", scale:1, duration:.12 }, 0.871);
+    tl.to("#w0_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 0.891); tl.to("#w0_2", { color:"#FFFFFF", scale:1, duration:.12 }, 1.198);
+    tl.to("#w0_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 1.218); tl.to("#w0_3", { color:"#FFFFFF", scale:1, duration:.12 }, 1.398);
+    capShow("#cap0", 0.327, 1.418);
+    tl.to("#w1_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 1.418); tl.to("#w1_0", { color:"#FFFFFF", scale:1, duration:.12 }, 1.762);
+    tl.to("#w1_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 1.782); tl.to("#w1_1", { color:"#FFFFFF", scale:1, duration:.12 }, 1.889);
+    tl.to("#w1_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 1.909); tl.to("#w1_2", { color:"#FFFFFF", scale:1, duration:.12 }, 2.009);
+    tl.to("#w1_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 2.018); tl.to("#w1_3", { color:"#D99873", scale:1, duration:.12 }, 2.635);
+    capShow("#cap1", 1.418, 2.655);
+    tl.to("#w2_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 2.655); tl.to("#w2_0", { color:"#FFFFFF", scale:1, duration:.12 }, 3.344);
+    tl.to("#w2_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 3.364); tl.to("#w2_1", { color:"#FFFFFF", scale:1, duration:.12 }, 3.464);
+    tl.to("#w2_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 3.473); tl.to("#w2_2", { color:"#FFFFFF", scale:1, duration:.12 }, 4.253);
+    capShow("#cap2", 2.655, 4.273);
+    tl.to("#w3_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 4.273); tl.to("#w3_0", { color:"#FFFFFF", scale:1, duration:.12 }, 4.580);
+    tl.to("#w3_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 4.600); tl.to("#w3_1", { color:"#FFFFFF", scale:1, duration:.12 }, 4.700);
+    tl.to("#w3_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 4.655); tl.to("#w3_2", { color:"#FFFFFF", scale:1, duration:.12 }, 4.755);
+    tl.to("#w3_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 4.727); tl.to("#w3_3", { color:"#FFFFFF", scale:1, duration:.12 }, 5.607);
+    capShow("#cap3", 4.273, 5.627);
+    tl.to("#w4_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 5.945); tl.to("#w4_0", { color:"#FFFFFF", scale:1, duration:.12 }, 6.235);
+    capShow("#cap4", 5.945, 6.255);
+    tl.to("#w5_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 6.255); tl.to("#w5_0", { color:"#FFFFFF", scale:1, duration:.12 }, 6.362);
+    tl.to("#w5_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 6.382); tl.to("#w5_1", { color:"#FFFFFF", scale:1, duration:.12 }, 6.816);
+    tl.to("#w5_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 6.836); tl.to("#w5_2", { color:"#FFFFFF", scale:1, duration:.12 }, 6.944);
+    tl.to("#w5_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 6.964); tl.to("#w5_3", { color:"#FFFFFF", scale:1, duration:.12 }, 7.107);
+    capShow("#cap5", 6.255, 7.127);
+    tl.to("#w6_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 7.127); tl.to("#w6_0", { color:"#FFFFFF", scale:1, duration:.12 }, 7.289);
+    tl.to("#w6_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 7.309); tl.to("#w6_1", { color:"#D99873", scale:1, duration:.12 }, 7.725);
+    tl.to("#w6_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 7.745); tl.to("#w6_2", { color:"#FFFFFF", scale:1, duration:.12 }, 7.845);
+    tl.to("#w6_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 7.836); tl.to("#w6_3", { color:"#FFFFFF", scale:1, duration:.12 }, 7.980);
+    capShow("#cap6", 7.127, 8.000);
+    tl.to("#w7_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 8.000); tl.to("#w7_0", { color:"#FFFFFF", scale:1, duration:.12 }, 8.325);
+    tl.to("#w7_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 8.345); tl.to("#w7_1", { color:"#FFFFFF", scale:1, duration:.12 }, 8.453);
+    tl.to("#w7_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 8.473); tl.to("#w7_2", { color:"#FFFFFF", scale:1, duration:.12 }, 8.598);
+    tl.to("#w7_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 8.618); tl.to("#w7_3", { color:"#FFFFFF", scale:1, duration:.12 }, 9.162);
+    capShow("#cap7", 8.000, 9.182);
+    tl.to("#w8_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 9.182); tl.to("#w8_0", { color:"#FFFFFF", scale:1, duration:.12 }, 9.525);
+    capShow("#cap8", 9.182, 9.545);
+    tl.to("#w9_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 9.545); tl.to("#w9_0", { color:"#FFFFFF", scale:1, duration:.12 }, 9.998);
+    tl.to("#w9_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 10.018); tl.to("#w9_1", { color:"#FFFFFF", scale:1, duration:.12 }, 10.416);
+    tl.to("#w9_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 10.436); tl.to("#w9_2", { color:"#FFFFFF", scale:1, duration:.12 }, 10.671);
+    tl.to("#w9_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 10.691); tl.to("#w9_3", { color:"#FFFFFF", scale:1, duration:.12 }, 10.798);
+    capShow("#cap9", 9.545, 10.818);
+    tl.to("#w10_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 10.818); tl.to("#w10_0", { color:"#D99873", scale:1, duration:.12 }, 11.471);
+    tl.to("#w10_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 11.491); tl.to("#w10_1", { color:"#FFFFFF", scale:1, duration:.12 }, 11.591);
+    tl.to("#w10_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 11.582); tl.to("#w10_2", { color:"#FFFFFF", scale:1, duration:.12 }, 11.816);
+    tl.to("#w10_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 11.836); tl.to("#w10_3", { color:"#FFFFFF", scale:1, duration:.12 }, 12.253);
+    capShow("#cap10", 10.818, 12.273);
+    tl.to("#w11_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 12.273); tl.to("#w11_0", { color:"#FFFFFF", scale:1, duration:.12 }, 12.373);
+    tl.to("#w11_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 12.382); tl.to("#w11_1", { color:"#FFFFFF", scale:1, duration:.12 }, 12.482);
+    tl.to("#w11_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 12.455); tl.to("#w11_2", { color:"#FFFFFF", scale:1, duration:.12 }, 12.944);
+    tl.to("#w11_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 12.964); tl.to("#w11_3", { color:"#FFFFFF", scale:1, duration:.12 }, 13.125);
+    capShow("#cap11", 12.273, 13.145);
+    tl.to("#w12_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 13.145); tl.to("#w12_0", { color:"#FFFFFF", scale:1, duration:.12 }, 13.889);
+    capShow("#cap12", 13.145, 13.909);
+    tl.to("#w13_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 13.909); tl.to("#w13_0", { color:"#FFFFFF", scale:1, duration:.12 }, 14.235);
+    capShow("#cap13", 13.909, 14.255);
+    tl.to("#w14_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 14.255); tl.to("#w14_0", { color:"#FFFFFF", scale:1, duration:.12 }, 14.362);
+    tl.to("#w14_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 14.382); tl.to("#w14_1", { color:"#FFFFFF", scale:1, duration:.12 }, 14.835);
+    tl.to("#w14_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 14.855); tl.to("#w14_2", { color:"#FFFFFF", scale:1, duration:.12 }, 14.955);
+    tl.to("#w14_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 14.945); tl.to("#w14_3", { color:"#FFFFFF", scale:1, duration:.12 }, 15.053);
+    capShow("#cap14", 14.255, 15.073);
+    tl.to("#w15_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 15.073); tl.to("#w15_0", { color:"#D99873", scale:1, duration:.12 }, 15.798);
+    tl.to("#w15_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 15.818); tl.to("#w15_1", { color:"#FFFFFF", scale:1, duration:.12 }, 16.125);
+    tl.to("#w15_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 16.145); tl.to("#w15_2", { color:"#FFFFFF", scale:1, duration:.12 }, 16.562);
+    tl.to("#w15_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 16.582); tl.to("#w15_3", { color:"#FFFFFF", scale:1, duration:.12 }, 16.682);
+    capShow("#cap15", 15.073, 16.691);
+    tl.to("#w16_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 16.691); tl.to("#w16_0", { color:"#FFFFFF", scale:1, duration:.12 }, 16.798);
+    tl.to("#w16_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 16.818); tl.to("#w16_1", { color:"#FFFFFF", scale:1, duration:.12 }, 16.998);
+    tl.to("#w16_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 17.018); tl.to("#w16_2", { color:"#FFFFFF", scale:1, duration:.12 }, 17.453);
+    tl.to("#w16_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 17.473); tl.to("#w16_3", { color:"#FFFFFF", scale:1, duration:.12 }, 17.635);
+    capShow("#cap16", 16.691, 17.655);
+    tl.to("#w17_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 17.655); tl.to("#w17_0", { color:"#FFFFFF", scale:1, duration:.12 }, 18.016);
+    tl.to("#w17_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 18.036); tl.to("#w17_1", { color:"#FFFFFF", scale:1, duration:.12 }, 18.144);
+    tl.to("#w17_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 18.164); tl.to("#w17_2", { color:"#FFFFFF", scale:1, duration:.12 }, 18.271);
+    tl.to("#w17_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 18.291); tl.to("#w17_3", { color:"#FFFFFF", scale:1, duration:.12 }, 18.816);
+    capShow("#cap17", 17.655, 18.836);
+    tl.to("#w18_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 18.836); tl.to("#w18_0", { color:"#FFFFFF", scale:1, duration:.12 }, 19.807);
+    capShow("#cap18", 18.836, 19.827);
+    tl.to("#w19_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 19.964); tl.to("#w19_0", { color:"#FFFFFF", scale:1, duration:.12 }, 20.107);
+    tl.to("#w19_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 20.127); tl.to("#w19_1", { color:"#FFFFFF", scale:1, duration:.12 }, 20.416);
+    tl.to("#w19_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 20.436); tl.to("#w19_2", { color:"#FFFFFF", scale:1, duration:.12 }, 20.536);
+    tl.to("#w19_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 20.527); tl.to("#w19_3", { color:"#FFFFFF", scale:1, duration:.12 }, 20.671);
+    capShow("#cap19", 19.964, 20.691);
+    tl.to("#w20_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 20.691); tl.to("#w20_0", { color:"#FFFFFF", scale:1, duration:.12 }, 20.925);
+    tl.to("#w20_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 20.945); tl.to("#w20_1", { color:"#FFFFFF", scale:1, duration:.12 }, 21.598);
+    tl.to("#w20_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 21.618); tl.to("#w20_2", { color:"#D99873", scale:1, duration:.12 }, 22.571);
+    capShow("#cap20", 20.691, 22.591);
+    tl.to("#w21_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 22.600); tl.to("#w21_0", { color:"#FFFFFF", scale:1, duration:.12 }, 22.835);
+    tl.to("#w21_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 22.855); tl.to("#w21_1", { color:"#FFFFFF", scale:1, duration:.12 }, 23.271);
+    tl.to("#w21_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 23.291); tl.to("#w21_2", { color:"#FFFFFF", scale:1, duration:.12 }, 23.744);
+    tl.to("#w21_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 23.764); tl.to("#w21_3", { color:"#FFFFFF", scale:1, duration:.12 }, 23.925);
+    capShow("#cap21", 22.600, 23.945);
+    tl.to("#w22_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 23.945); tl.to("#w22_0", { color:"#D99873", scale:1, duration:.12 }, 24.562);
+    tl.to("#w22_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 24.582); tl.to("#w22_1", { color:"#FFFFFF", scale:1, duration:.12 }, 25.144);
+    tl.to("#w22_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 25.164); tl.to("#w22_2", { color:"#FFFFFF", scale:1, duration:.12 }, 25.271);
+    tl.to("#w22_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 25.291); tl.to("#w22_3", { color:"#FFFFFF", scale:1, duration:.12 }, 25.471);
+    capShow("#cap22", 23.945, 25.491);
+    tl.to("#w23_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 25.491); tl.to("#w23_0", { color:"#D99873", scale:1, duration:.12 }, 26.489);
+    capShow("#cap23", 25.491, 26.509);
+    tl.to("#w24_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 26.509); tl.to("#w24_0", { color:"#FFFFFF", scale:1, duration:.12 }, 27.144);
+    tl.to("#w24_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 27.164); tl.to("#w24_1", { color:"#FFFFFF", scale:1, duration:.12 }, 27.289);
+    tl.to("#w24_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 27.309); tl.to("#w24_2", { color:"#FFFFFF", scale:1, duration:.12 }, 27.409);
+    tl.to("#w24_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 27.400); tl.to("#w24_3", { color:"#D99873", scale:1, duration:.12 }, 27.871);
+    capShow("#cap24", 26.509, 27.891);
+    tl.to("#w25_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 27.891); tl.to("#w25_0", { color:"#FFFFFF", scale:1, duration:.12 }, 28.071);
+    tl.to("#w25_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 28.091); tl.to("#w25_1", { color:"#FFFFFF", scale:1, duration:.12 }, 28.489);
+    tl.to("#w25_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 28.509); tl.to("#w25_2", { color:"#FFFFFF", scale:1, duration:.12 }, 28.609);
+    tl.to("#w25_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 28.600); tl.to("#w25_3", { color:"#FFFFFF", scale:1, duration:.12 }, 28.700);
+    capShow("#cap25", 27.891, 28.709);
+    tl.to("#w26_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 28.709); tl.to("#w26_0", { color:"#FFFFFF", scale:1, duration:.12 }, 28.835);
+    tl.to("#w26_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 28.855); tl.to("#w26_1", { color:"#FFFFFF", scale:1, duration:.12 }, 29.580);
+    capShow("#cap26", 28.709, 29.600);
+    tl.to("#w27_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 29.600); tl.to("#w27_0", { color:"#FFFFFF", scale:1, duration:.12 }, 29.962);
+    tl.to("#w27_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 29.982); tl.to("#w27_1", { color:"#FFFFFF", scale:1, duration:.12 }, 30.082);
+    tl.to("#w27_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 30.091); tl.to("#w27_2", { color:"#D99873", scale:1, duration:.12 }, 30.580);
+    tl.to("#w27_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 30.600); tl.to("#w27_3", { color:"#FFFFFF", scale:1, duration:.12 }, 30.725);
+    capShow("#cap27", 29.600, 30.745);
+    tl.to("#w28_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 30.745); tl.to("#w28_0", { color:"#FFFFFF", scale:1, duration:.12 }, 30.845);
+    tl.to("#w28_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 30.855); tl.to("#w28_1", { color:"#FFFFFF", scale:1, duration:.12 }, 31.435);
+    tl.to("#w28_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 31.455); tl.to("#w28_2", { color:"#FFFFFF", scale:1, duration:.12 }, 31.555);
+    tl.to("#w28_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 31.545); tl.to("#w28_3", { color:"#FFFFFF", scale:1, duration:.12 }, 31.645);
+    capShow("#cap28", 30.745, 31.655);
+    tl.to("#w29_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 31.655); tl.to("#w29_0", { color:"#FFFFFF", scale:1, duration:.12 }, 32.089);
+    tl.to("#w29_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 32.109); tl.to("#w29_1", { color:"#FFFFFF", scale:1, duration:.12 }, 32.289);
+    tl.to("#w29_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 32.309); tl.to("#w29_2", { color:"#D99873", scale:1, duration:.12 }, 32.580);
+    tl.to("#w29_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 32.600); tl.to("#w29_3", { color:"#FFFFFF", scale:1, duration:.12 }, 33.198);
+    capShow("#cap29", 31.655, 33.218);
+    tl.to("#w30_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 33.218); tl.to("#w30_0", { color:"#FFFFFF", scale:1, duration:.12 }, 33.344);
+    tl.to("#w30_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 33.364); tl.to("#w30_1", { color:"#D99873", scale:1, duration:.12 }, 33.744);
+    tl.to("#w30_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 33.764); tl.to("#w30_2", { color:"#FFFFFF", scale:1, duration:.12 }, 33.871);
+    tl.to("#w30_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 33.891); tl.to("#w30_3", { color:"#FFFFFF", scale:1, duration:.12 }, 34.035);
+    capShow("#cap30", 33.218, 34.055);
+    tl.to("#w31_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 34.055); tl.to("#w31_0", { color:"#FFFFFF", scale:1, duration:.12 }, 34.325);
+    tl.to("#w31_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 34.345); tl.to("#w31_1", { color:"#FFFFFF", scale:1, duration:.12 }, 35.071);
+    capShow("#cap31", 34.055, 35.091);
+    tl.to("#w32_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 35.091); tl.to("#w32_0", { color:"#FFFFFF", scale:1, duration:.12 }, 35.671);
+    tl.to("#w32_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 35.691); tl.to("#w32_1", { color:"#FFFFFF", scale:1, duration:.12 }, 36.344);
+    tl.to("#w32_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 36.364); tl.to("#w32_2", { color:"#FFFFFF", scale:1, duration:.12 }, 37.207);
+    capShow("#cap32", 35.091, 37.227);
+    tl.to("#w33_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 37.327); tl.to("#w33_0", { color:"#FFFFFF", scale:1, duration:.12 }, 37.435);
+    tl.to("#w33_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 37.455); tl.to("#w33_1", { color:"#FFFFFF", scale:1, duration:.12 }, 37.671);
+    tl.to("#w33_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 37.691); tl.to("#w33_2", { color:"#FFFFFF", scale:1, duration:.12 }, 38.144);
+    tl.to("#w33_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 38.164); tl.to("#w33_3", { color:"#FFFFFF", scale:1, duration:.12 }, 38.362);
+    capShow("#cap33", 37.327, 38.382);
+    tl.to("#w34_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 38.382); tl.to("#w34_0", { color:"#FFFFFF", scale:1, duration:.12 }, 38.482);
+    tl.to("#w34_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 38.491); tl.to("#w34_1", { color:"#D99873", scale:1, duration:.12 }, 39.489);
+    capShow("#cap34", 38.382, 39.509);
+    tl.to("#w35_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 39.509); tl.to("#w35_0", { color:"#FFFFFF", scale:1, duration:.12 }, 39.725);
+    tl.to("#w35_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 39.745); tl.to("#w35_1", { color:"#FFFFFF", scale:1, duration:.12 }, 39.871);
+    tl.to("#w35_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 39.891); tl.to("#w35_2", { color:"#FFFFFF", scale:1, duration:.12 }, 40.362);
+    tl.to("#w35_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 40.382); tl.to("#w35_3", { color:"#FFFFFF", scale:1, duration:.12 }, 40.653);
+    capShow("#cap35", 39.509, 40.673);
+    tl.to("#w36_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 40.673); tl.to("#w36_0", { color:"#D99873", scale:1, duration:.12 }, 41.071);
+    tl.to("#w36_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 41.091); tl.to("#w36_1", { color:"#FFFFFF", scale:1, duration:.12 }, 41.191);
+    tl.to("#w36_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 41.200); tl.to("#w36_2", { color:"#FFFFFF", scale:1, duration:.12 }, 41.380);
+    tl.to("#w36_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 41.400); tl.to("#w36_3", { color:"#FFFFFF", scale:1, duration:.12 }, 41.944);
+    capShow("#cap36", 40.673, 41.964);
+    tl.to("#w37_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 41.964); tl.to("#w37_0", { color:"#FFFFFF", scale:1, duration:.12 }, 42.525);
+    tl.to("#w37_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 42.545); tl.to("#w37_1", { color:"#D99873", scale:1, duration:.12 }, 43.425);
+    capShow("#cap37", 41.964, 43.445);
+    tl.to("#w38_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 43.582); tl.to("#w38_0", { color:"#FFFFFF", scale:1, duration:.12 }, 43.944);
+    tl.to("#w38_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 43.964); tl.to("#w38_1", { color:"#D99873", scale:1, duration:.12 }, 44.162);
+    tl.to("#w38_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 44.182); tl.to("#w38_2", { color:"#FFFFFF", scale:1, duration:.12 }, 44.344);
+    tl.to("#w38_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 44.364); tl.to("#w38_3", { color:"#D99873", scale:1, duration:.12 }, 44.871);
+    capShow("#cap38", 43.582, 44.891);
+    tl.to("#w39_0", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 44.891); tl.to("#w39_0", { color:"#FFFFFF", scale:1, duration:.12 }, 45.016);
+    tl.to("#w39_1", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 45.036); tl.to("#w39_1", { color:"#D99873", scale:1, duration:.12 }, 45.653);
+    tl.to("#w39_2", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 45.673); tl.to("#w39_2", { color:"#FFFFFF", scale:1, duration:.12 }, 45.798);
+    tl.to("#w39_3", { color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }, 45.818); tl.to("#w39_3", { color:"#FFFFFF", scale:1, duration:.12 }, 47.507);
+    capShow("#cap39", 44.891, 47.527);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["talking-head-recut"] = tl;
+  })();
+  </script>
+</div>
+</body></html>

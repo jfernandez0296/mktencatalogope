@@ -1,0 +1,657 @@
+[
+{
+"text": "Si",
+"start": 0.327,
+"end": 0.382
+},
+{
+"text": "todavía",
+"start": 0.436,
+"end": 0.836
+},
+{
+"text": "anotas",
+"start": 0.891,
+"end": 1.164
+},
+{
+"text": "tus",
+"start": 1.218,
+"end": 1.382
+},
+{
+"text": "ventas",
+"start": 1.418,
+"end": 1.727
+},
+{
+"text": "en",
+"start": 1.782,
+"end": 1.855
+},
+{
+"text": "un",
+"start": 1.909,
+"end": 2.0
+},
+{
+"text": "cuaderno,",
+"start": 2.018,
+"end": 2.455
+},
+{
+"text": "escúchame",
+"start": 2.655,
+"end": 3.182
+},
+{
+"text": "un",
+"start": 3.364,
+"end": 3.436
+},
+{
+"text": "minuto.",
+"start": 3.473,
+"end": 3.836
+},
+{
+"text": "¿Seguro",
+"start": 4.273,
+"end": 4.564
+},
+{
+"text": "te",
+"start": 4.6,
+"end": 4.636
+},
+{
+"text": "ha",
+"start": 4.655,
+"end": 4.673
+},
+{
+"text": "pasado?",
+"start": 4.727,
+"end": 5.127
+},
+{
+"text": "Uno,",
+"start": 5.945,
+"end": 6.127
+},
+{
+"text": "un",
+"start": 6.255,
+"end": 6.345
+},
+{
+"text": "cliente",
+"start": 6.382,
+"end": 6.782
+},
+{
+"text": "te",
+"start": 6.836,
+"end": 6.909
+},
+{
+"text": "pide",
+"start": 6.964,
+"end": 7.091
+},
+{
+"text": "una",
+"start": 7.127,
+"end": 7.255
+},
+{
+"text": "talla",
+"start": 7.309,
+"end": 7.709
+},
+{
+"text": "y",
+"start": 7.745,
+"end": 7.8
+},
+{
+"text": "no",
+"start": 7.836,
+"end": 7.945
+},
+{
+"text": "sabes",
+"start": 8.0,
+"end": 8.291
+},
+{
+"text": "si",
+"start": 8.345,
+"end": 8.436
+},
+{
+"text": "te",
+"start": 8.473,
+"end": 8.564
+},
+{
+"text": "queda.",
+"start": 8.618,
+"end": 8.891
+},
+{
+"text": "Dos,",
+"start": 9.182,
+"end": 9.4
+},
+{
+"text": "respondes",
+"start": 9.545,
+"end": 9.982
+},
+{
+"text": "chats",
+"start": 10.018,
+"end": 10.4
+},
+{
+"text": "hasta",
+"start": 10.436,
+"end": 10.636
+},
+{
+"text": "la",
+"start": 10.691,
+"end": 10.764
+},
+{
+"text": "medianoche",
+"start": 10.818,
+"end": 11.345
+},
+{
+"text": "y",
+"start": 11.491,
+"end": 11.545
+},
+{
+"text": "aun",
+"start": 11.582,
+"end": 11.782
+},
+{
+"text": "así",
+"start": 11.836,
+"end": 12.091
+},
+{
+"text": "se",
+"start": 12.273,
+"end": 12.364
+},
+{
+"text": "te",
+"start": 12.382,
+"end": 12.436
+},
+{
+"text": "escapan",
+"start": 12.455,
+"end": 12.927
+},
+{
+"text": "las",
+"start": 12.964,
+"end": 13.091
+},
+{
+"text": "ventas.",
+"start": 13.145,
+"end": 13.473
+},
+{
+"text": "Tres,",
+"start": 13.909,
+"end": 14.109
+},
+{
+"text": "el",
+"start": 14.255,
+"end": 14.327
+},
+{
+"text": "cuaderno",
+"start": 14.382,
+"end": 14.855
+},
+{
+"text": "o",
+"start": 14.855,
+"end": 14.891
+},
+{
+"text": "el",
+"start": 14.945,
+"end": 15.018
+},
+{
+"text": "Excel",
+"start": 15.073,
+"end": 15.382
+},
+{
+"text": "nunca",
+"start": 15.818,
+"end": 16.091
+},
+{
+"text": "cuadra",
+"start": 16.145,
+"end": 16.509
+},
+{
+"text": "con",
+"start": 16.582,
+"end": 16.673
+},
+{
+"text": "lo",
+"start": 16.691,
+"end": 16.782
+},
+{
+"text": "que",
+"start": 16.818,
+"end": 16.945
+},
+{
+"text": "tienes",
+"start": 17.018,
+"end": 17.418
+},
+{
+"text": "en",
+"start": 17.473,
+"end": 17.6
+},
+{
+"text": "tienda",
+"start": 17.655,
+"end": 18.0
+},
+{
+"text": "o",
+"start": 18.036,
+"end": 18.091
+},
+{
+"text": "te",
+"start": 18.164,
+"end": 18.255
+},
+{
+"text": "demoras",
+"start": 18.291,
+"end": 18.782
+},
+{
+"text": "demasiado.",
+"start": 18.836,
+"end": 19.327
+},
+{
+"text": "Por",
+"start": 19.964,
+"end": 20.055
+},
+{
+"text": "eso",
+"start": 20.127,
+"end": 20.382
+},
+{
+"text": "es",
+"start": 20.436,
+"end": 20.509
+},
+{
+"text": "que",
+"start": 20.527,
+"end": 20.618
+},
+{
+"text": "hemos",
+"start": 20.691,
+"end": 20.891
+},
+{
+"text": "creado",
+"start": 20.945,
+"end": 21.418
+},
+{
+"text": "EnCatalogo.",
+"start": 21.618,
+"end": 22.091
+},
+{
+"text": "Cada",
+"start": 22.6,
+"end": 22.8
+},
+{
+"text": "venta",
+"start": 22.855,
+"end": 23.236
+},
+{
+"text": "descuenta",
+"start": 23.291,
+"end": 23.727
+},
+{
+"text": "tu",
+"start": 23.764,
+"end": 23.817
+},
+{
+"text": "stock",
+"start": 23.945,
+"end": 24.182
+},
+{
+"text": "solamente",
+"start": 24.582,
+"end": 25.127
+},
+{
+"text": "de",
+"start": 25.164,
+"end": 25.255
+},
+{
+"text": "forma",
+"start": 25.291,
+"end": 25.455
+},
+{
+"text": "automática.",
+"start": 25.491,
+"end": 26.091
+},
+{
+"text": "Ves",
+"start": 26.509,
+"end": 26.709
+},
+{
+"text": "desde",
+"start": 27.164,
+"end": 27.273
+},
+{
+"text": "el",
+"start": 27.309,
+"end": 27.345
+},
+{
+"text": "celular",
+"start": 27.4,
+"end": 27.855
+},
+{
+"text": "qué",
+"start": 27.891,
+"end": 28.018
+},
+{
+"text": "tienes",
+"start": 28.091,
+"end": 28.455
+},
+{
+"text": "y",
+"start": 28.509,
+"end": 28.564
+},
+{
+"text": "qué",
+"start": 28.6,
+"end": 28.673
+},
+{
+"text": "te",
+"start": 28.709,
+"end": 28.8
+},
+{
+"text": "falta.",
+"start": 28.855,
+"end": 29.127
+},
+{
+"text": "Emites",
+"start": 29.6,
+"end": 29.945
+},
+{
+"text": "tu",
+"start": 29.982,
+"end": 30.055
+},
+{
+"text": "boleta",
+"start": 30.091,
+"end": 30.527
+},
+{
+"text": "en",
+"start": 30.6,
+"end": 30.691
+},
+{
+"text": "el",
+"start": 30.745,
+"end": 30.818
+},
+{
+"text": "momento",
+"start": 30.855,
+"end": 31.364
+},
+{
+"text": "y",
+"start": 31.455,
+"end": 31.491
+},
+{
+"text": "un",
+"start": 31.545,
+"end": 31.6
+},
+{
+"text": "vendedor",
+"start": 31.655,
+"end": 32.055
+},
+{
+"text": "con",
+"start": 32.109,
+"end": 32.236
+},
+{
+"text": "IA",
+"start": 32.309,
+"end": 32.527
+},
+{
+"text": "responde",
+"start": 32.6,
+"end": 33.164
+},
+{
+"text": "tu",
+"start": 33.218,
+"end": 33.309
+},
+{
+"text": "WhatsApp",
+"start": 33.364,
+"end": 33.709
+},
+{
+"text": "con",
+"start": 33.764,
+"end": 33.873
+},
+{
+"text": "tus",
+"start": 33.891,
+"end": 34.018
+},
+{
+"text": "precios",
+"start": 34.055,
+"end": 34.291
+},
+{
+"text": "reales,",
+"start": 34.345,
+"end": 34.727
+},
+{
+"text": "incluso",
+"start": 35.091,
+"end": 35.618
+},
+{
+"text": "cuando",
+"start": 35.691,
+"end": 36.182
+},
+{
+"text": "duermes.",
+"start": 36.364,
+"end": 36.727
+},
+{
+"text": "Y",
+"start": 37.327,
+"end": 37.4
+},
+{
+"text": "no",
+"start": 37.455,
+"end": 37.655
+},
+{
+"text": "necesitas",
+"start": 37.691,
+"end": 38.109
+},
+{
+"text": "saber",
+"start": 38.164,
+"end": 38.364
+},
+{
+"text": "de",
+"start": 38.382,
+"end": 38.436
+},
+{
+"text": "tecnología.",
+"start": 38.491,
+"end": 39.073
+},
+{
+"text": "Subes",
+"start": 39.509,
+"end": 39.709
+},
+{
+"text": "tus",
+"start": 39.745,
+"end": 39.855
+},
+{
+"text": "productos",
+"start": 39.891,
+"end": 40.345
+},
+{
+"text": "desde",
+"start": 40.382,
+"end": 40.6
+},
+{
+"text": "Excel",
+"start": 40.673,
+"end": 41.036
+},
+{
+"text": "o",
+"start": 41.091,
+"end": 41.145
+},
+{
+"text": "con",
+"start": 41.2,
+"end": 41.345
+},
+{
+"text": "fotos",
+"start": 41.4,
+"end": 41.891
+},
+{
+"text": "del",
+"start": 41.964,
+"end": 42.164
+},
+{
+"text": "celular.",
+"start": 42.545,
+"end": 42.945
+},
+{
+"text": "Pruébalo",
+"start": 43.582,
+"end": 43.927
+},
+{
+"text": "7",
+"start": 43.964,
+"end": 44.145
+},
+{
+"text": "días",
+"start": 44.182,
+"end": 44.309
+},
+{
+"text": "gratis",
+"start": 44.364,
+"end": 44.818
+},
+{
+"text": "sin",
+"start": 44.891,
+"end": 45.0
+},
+{
+"text": "tarjeta",
+"start": 45.036,
+"end": 45.582
+},
+{
+"text": "en",
+"start": 45.673,
+"end": 45.764
+},
+{
+"text": "encatalogo.pe",
+"start": 45.818,
+"end": 47.127
+}
+]
