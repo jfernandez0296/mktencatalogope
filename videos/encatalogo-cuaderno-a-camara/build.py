@@ -39,7 +39,14 @@ CAP_HTML, CAP_JS = [], []
 for i, c in enumerate(caps):
     a = c[0]["start"]; b = caps[i + 1][0]["start"] if i + 1 < len(caps) else c[-1]["end"] + 0.4
     b = min(b, c[-1]["end"] + 0.5)
-    CAP_HTML.append(f'<div class="cap" id="cap{i}"><span>{" ".join(capword(x["text"]) for x in c)}</span></div>')
+    ws_html = []
+    for j, x in enumerate(c):
+        hl = capword(x["text"]).startswith("<b>")
+        ws_html.append(f'<i id="w{i}_{j}" class="w{" hl" if hl else ""}">{x["text"]}</i>')
+        nxt = c[j + 1]["start"] if j + 1 < len(c) else b
+        base = "#D99873" if hl else "#FFFFFF"
+        CAP_JS.append(f'tl.to("#w{i}_{j}", {{ color:"#F2C9A8", scale:1.12, duration:.08, ease:"power2.out" }}, {x["start"]:.3f}); tl.to("#w{i}_{j}", {{ color:"{base}", scale:1, duration:.12 }}, {max(x["start"] + .1, nxt - .02):.3f});')
+    CAP_HTML.append(f'<div class="cap" id="cap{i}"><span>{" ".join(ws_html)}</span></div>')
     CAP_JS.append(f'capShow("#cap{i}", {a:.3f}, {b:.3f});')
 
 def t_of(word, nth=0):
@@ -180,9 +187,23 @@ for i, c in enumerate(CARDS):
     if full:
         js.append(f"tl.fromTo('{H}', {{ opacity:0 }}, {{ opacity:1, duration:.5, ease:'power2.out' }}, {s});")
     else:
-        js.append(f"tl.fromTo('{H}', {{ opacity:0, y:-40 }}, {{ opacity:1, y:0, duration:.45, ease:'power3.out' }}, {s});")
+        js.append(f"tl.fromTo('{H}', {{ opacity:0, y:-60, scale:.92, rotation:-1.5 }}, {{ opacity:1, y:0, scale:1, rotation:0, duration:.5, ease:'back.out(1.7)' }}, {s});")
         js.append(f"tl.to('{H}', {{ opacity:0, y:-20, duration:.25, ease:'power2.in' }}, {round(e - .25, 3)});")
         js.append(f"tl.set('{H}', {{ visibility:'hidden' }}, {e});")
+# cámara: empuje lento continuo + golpes de zoom en cada tarjeta
+beats = [round(c["start"], 3) for c in CARDS if c["kind"] != "cta"]
+cta_t = round(CARDS[-1]["start"], 3)
+z = 1.0
+for i, bt in enumerate(beats):
+    nxt = beats[i + 1] if i + 1 < len(beats) else cta_t
+    z0 = 1.12 if i % 2 == 0 else 1.0
+    js.append(f"tl.to('#video-wrap', {{ scale:{z0 + .06:.3f}, duration:.18, ease:'power3.out' }}, {bt});")
+    js.append(f"tl.to('#video-wrap', {{ scale:{z0:.3f}, duration:.35, ease:'power2.inOut' }}, {bt + .18:.3f});")
+    js.append(f"tl.to('#video-wrap', {{ scale:{z0 + .04:.3f}, duration:{max(.3, nxt - bt - .6):.3f}, ease:'none' }}, {bt + .55:.3f});")
+brand_t = round(next(c for c in CARDS if c["kind"] == "brand")["start"], 3)
+js.append(f"tl.fromTo('#flash', {{ opacity:0 }}, {{ opacity:.85, duration:.08 }}, {brand_t - .08:.3f}); tl.to('#flash', {{ opacity:0, duration:.35, ease:'power2.out' }}, {brand_t:.3f});")
+SFX = [("whoosh", c["start"] - .12) for c in CARDS] + [("pop", at) for sel, frm, to, at in ANIM if "scale:.5" in frm or "scale:.7" in frm or "scale:.6" in frm]
+json.dump(sorted([[k, round(t, 3)] for k, t in SFX], key=lambda e: e[1]), open(os.path.join(HERE, "sfx.json"), "w"))
 for sel, frm, to, at in ANIM:
     js.append(f"tl.fromTo('{sel}', {frm}, {to}, {round(at, 3)});")
 # contador del stock 24 → 23
@@ -211,14 +232,19 @@ html, body {{ width:{WD}px; height:{HT}px; overflow:hidden; background:#0F0F10; 
 .card-host .card {{ position:relative; width:100%; height:100%; }}
 .cap {{ position:absolute; left:0; width:{WD}px; top:1400px; text-align:center; visibility:hidden; opacity:0; }}
 .cap span {{ display:inline-block; padding:12px 26px; border-radius:18px; background:rgba(15,15,16,.82); color:#fff; font-size:46px; font-weight:700; letter-spacing:-.01em; }}
-.cap span b {{ color:#D99873; font-weight:700; }}
+.cap span i.w {{ font-style:normal; display:inline-block; margin:0 .06em; color:#FFFFFF; transform-origin:50% 70%; }}
+.cap span i.w.hl {{ color:#D99873; }}
+.flash {{ position:absolute; inset:0; background:#F2EDE4; opacity:0; pointer-events:none; }}
+.video-wrapper {{ transform-origin:50% 42%; }}
 {CSS_CARD}
 </style></head><body>
 <div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="{DUR}" data-fps="{FPS}" data-width="{WD}" data-height="{HT}">
   <div class="video-wrapper" id="video-wrap"><video id="bg-video" src="input-video.mp4" muted playsinline data-start="0" data-duration="{DUR}" data-track-index="1"></video></div>
   <audio id="source-audio" src="input-video.mp4" data-start="0" data-duration="{DUR}" data-track-index="10" data-volume="1"></audio>
   <audio id="music-bed" src="musica.wav" data-start="0" data-duration="{DUR}" data-track-index="11" data-volume="0.18"></audio>
+  <audio id="sfx" src="sfx.wav" data-start="0" data-duration="{DUR}" data-track-index="12" data-volume="0.5"></audio>
   <div class="grade"></div>
+  <div class="flash" id="flash"></div>
   <div class="brandbar clip" id="brandbar" data-start="0" data-duration="{round(CARDS[-1]['start'], 3)}" data-track-index="4"><img src="img/encatalogo-logo.svg" alt="">EnCatalogo.pe</div>
   {chr(10).join("  " + h for h in hosts)}
   {chr(10).join("  " + h for h in CAP_HTML)}
