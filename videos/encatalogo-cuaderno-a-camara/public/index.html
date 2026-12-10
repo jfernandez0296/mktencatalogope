@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920">
+<title>EnCatalogo — cuaderno (a cámara)</title>
+<style>
+@font-face { font-family:"DM Serif Display"; font-weight:400; src:url("fonts/dm-serif-display-latin-400-normal.woff2") format("woff2"); font-display:block; }
+@font-face { font-family:"DM Serif Display"; font-weight:400; font-style:italic; src:url("fonts/dm-serif-display-latin-400-italic.woff2") format("woff2"); font-display:block; }
+@font-face { font-family:"Inter"; font-weight:400; src:url("fonts/inter-latin-400-normal.woff2") format("woff2"); font-display:block; }
+@font-face { font-family:"Inter"; font-weight:500; src:url("fonts/inter-latin-500-normal.woff2") format("woff2"); font-display:block; }
+@font-face { font-family:"Inter"; font-weight:600; src:url("fonts/inter-latin-600-normal.woff2") format("woff2"); font-display:block; }
+@font-face { font-family:"Inter"; font-weight:700; src:url("fonts/inter-latin-700-normal.woff2") format("woff2"); font-display:block; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0F0F10; font-family:"Inter","DM Serif Display",sans-serif; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.video-wrapper { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:hidden; }
+.video-wrapper video { width:100%; height:100%; object-fit:cover; }
+.grade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(15,15,16,.35) 0%, rgba(15,15,16,0) 14%, rgba(15,15,16,0) 52%, rgba(15,15,16,.45) 100%); }
+.brandbar { position:absolute; left:56px; top:110px; display:flex; align-items:center; gap:14px; padding:12px 24px 12px 14px; border-radius:999px; background:rgba(242,237,228,.94); font-size:30px; font-weight:700; color:#0F0F10; }
+.brandbar img { height:46px; }
+.card-host { position:absolute; pointer-events:none; }
+.card-host .card { position:relative; width:100%; height:100%; }
+.cap { position:absolute; left:0; width:1080px; top:1500px; text-align:center; visibility:hidden; opacity:0; }
+.cap span { display:inline-block; padding:12px 26px; border-radius:18px; background:rgba(15,15,16,.82); color:#fff; font-size:46px; font-weight:700; letter-spacing:-.01em; }
+.cap span b { color:#D99873; font-weight:700; }
+
+.card-host .card .root.panel { position:absolute; inset:0; background:#FFFFFF; border:2px solid #E7DDD1; border-radius:36px;
+  box-shadow:0 24px 60px rgba(15,15,16,.28); padding:34px 40px; display:flex; gap:28px; color:#0F0F10; font-family:"Inter",sans-serif; }
+.card-host .card .root.row { align-items:center; }
+.card-host .card .root.col { flex-direction:column; justify-content:center; }
+.card-host .card .root.center { align-items:center; text-align:center; }
+.card-host .card .root.dark { background:#0F0F10; border-color:#0F0F10; color:#fff; flex-direction:column; gap:18px; }
+.card-host .card .grow { flex:1; min-width:0; }
+.card-host .card .ic { flex:none; width:112px; height:112px; border-radius:30px; background:#F2E6CE; display:flex; align-items:center; justify-content:center; }
+.card-host .card .ic.sm { width:96px; height:96px; border-radius:26px; }
+.card-host .card .k { font-size:24px; font-weight:700; letter-spacing:.13em; color:#A65353; }
+.card-host .card .t { font-family:"DM Serif Display",Georgia,serif; font-size:60px; line-height:1.04; margin-top:6px; }
+.card-host .card .t em { color:#A65353; }
+.card-host .card .s { font-size:30px; color:#57534E; margin-top:10px; line-height:1.3; }
+.card-host .card .num { flex:none; width:128px; height:128px; border-radius:64px; background:#0F0F10; color:#D99873;
+  font-family:"DM Serif Display",serif; font-size:92px; line-height:128px; text-align:center; }
+.card-host .card .logo { height:110px; }
+.card-host .card .badge-ok { display:inline-flex; align-items:center; gap:10px; margin-top:14px; padding:10px 20px; border-radius:999px; background:#E6F0E8; color:#3F7A4F; font-size:26px; font-weight:700; }
+.card-host .card .stockbox { flex:none; width:230px; padding:20px; border-radius:28px; background:#FAF9F5; border:2px solid #E7DDD1; text-align:center; position:relative; }
+.card-host .card .stockbox small { display:block; font-size:18px; font-weight:700; letter-spacing:.1em; color:#8A8178; }
+.card-host .card .stockbox b { display:block; font-family:"DM Serif Display",serif; font-weight:400; font-size:110px; line-height:1.05; }
+.card-host .card .stockbox .sale { position:absolute; top:-18px; right:-14px; padding:8px 16px; border-radius:999px; background:#A65353; color:#fff; font-size:22px; font-weight:700; }
+.card-host .card .wahead { display:flex; align-items:center; gap:14px; font-size:30px; }
+.card-host .card .wahead .wa { width:58px; height:58px; border-radius:29px; background:#25D366; display:flex; align-items:center; justify-content:center; }
+.card-host .card .wahead i { font-style:normal; color:#D99873; font-size:26px; }
+.card-host .card .wahead .moon { margin-left:auto; padding:8px 16px; border-radius:999px; background:rgba(217,152,115,.18); color:#D99873; font-size:20px; font-weight:700; }
+.card-host .card .bub { max-width:78%; padding:16px 22px; border-radius:24px; font-size:30px; }
+.card-host .card .bub.in { background:#2A2A2C; align-self:flex-start; border-top-left-radius:6px; }
+.card-host .card .bub.out { background:#F2E6CE; color:#0F0F10; align-self:flex-end; border-top-right-radius:6px; font-weight:600; }
+.card-host .card .chips { display:flex; gap:18px; margin-top:22px; }
+.card-host .card .chip { display:inline-flex; align-items:center; gap:12px; padding:16px 26px; border-radius:999px; background:#F2E6CE; font-size:30px; font-weight:600; }
+.card-host .card .root.cta { background:#F2EDE4; border:none; border-radius:0; box-shadow:none; gap:26px; }
+.card-host .card .cta .logo { height:200px; }
+.card-host .card .cta .t { font-size:104px; }
+.card-host .card .cta .btn { padding:26px 60px; border-radius:999px; background:#0F0F10; color:#fff; font-size:44px; font-weight:600; }
+.card-host .card .cta .url { font-size:40px; font-weight:700; color:#A65353; letter-spacing:.02em; }
+
+</style></head><body>
+<div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="54.6" data-fps="30" data-width="1080" data-height="1920">
+  <div class="video-wrapper" id="video-wrap"><video id="bg-video" src="input-video.mp4" muted playsinline data-start="0" data-duration="54.6" data-track-index="1"></video></div>
+  <audio id="source-audio" src="input-video.mp4" data-start="0" data-duration="54.6" data-track-index="10" data-volume="1"></audio>
+  <audio id="music-bed" src="musica.wav" data-start="0" data-duration="54.6" data-track-index="11" data-volume="0.18"></audio>
+  <div class="grade"></div>
+  <div class="brandbar clip" id="brandbar" data-start="0" data-duration="47.89" data-track-index="4"><img src="img/encatalogo-logo.svg" alt="">EnCatalogo.pe</div>
+    <div class="card-host clip" data-card-id="card-01" data-start="0.25" data-duration="3.65" data-track-index="2" style="left:60px;top:1130px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-01"><div class="root panel row"><div class="ic"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div><div><div class="k">¿TODAVÍA ANOTAS EN UN CUADERNO?</div><div class="t">Escúchame <em>un minuto</em></div></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-02" data-start="6.44" data-duration="3.51" data-track-index="3" style="left:60px;top:1130px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-02"><div class="root panel row"><div class="num">1</div><div class="grow"><div class="t">¿Me queda la talla?</div><div class="s">El cliente pregunta y no sabes si hay.</div></div><div class="ic sm"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
+</svg></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-03" data-start="10.0" data-duration="5.15" data-track-index="2" style="left:60px;top:1130px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-03"><div class="root panel row"><div class="num">2</div><div class="grow"><div class="t">Chats hasta la medianoche</div><div class="s">Y aun así se escapan ventas.</div></div><div class="ic sm"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" />
+</svg></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-04" data-start="15.2" data-duration="6.61" data-track-index="3" style="left:60px;top:1130px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-04"><div class="root panel row"><div class="num">3</div><div class="grow"><div class="t">El cuaderno no cuadra</div><div class="s">Ni el Excel con lo que hay en tienda.</div></div><div class="ic sm"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-05" data-start="21.91" data-duration="2.85" data-track-index="2" style="left:60px;top:1130px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-05"><div class="root panel col center"><img class="logo" src="img/encatalogo-logo.svg" alt=""><div class="t">Por eso creamos <em>EnCatalogo</em></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-06" data-start="24.81" data-duration="4.25" data-track-index="3" style="left:60px;top:1130px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-06"><div class="root panel row"><div class="grow"><div class="k">INVENTARIO</div><div class="t">Cada venta descuenta tu stock</div><div class="badge-ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3F7A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="12" cy="12" r="10" />
+  <path d="m9 12 2 2 4-4" />
+</svg> Automático</div></div><div class="stockbox"><small>STOCK · TALLA M</small><b id="card-06-n">24</b><span class="sale">−1 venta</span></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-07" data-start="29.11" data-duration="3.35" data-track-index="2" style="left:60px;top:1130px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-07"><div class="root panel row"><div class="ic"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" />
+</svg></div><div class="grow"><div class="k">APP MÓVIL</div><div class="t">Qué tienes y qué te falta</div><div class="s">Desde el celular.</div></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-08" data-start="32.51" data-duration="2.04" data-track-index="3" style="left:60px;top:1130px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-08"><div class="root panel row"><div class="ic"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+  <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+  <path d="M12 17.5v-11" />
+</svg></div><div class="grow"><div class="k">CAJA</div><div class="t">Comprobante en el momento</div><div class="s">Cada venta, en el mismo flujo.</div></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-09" data-start="34.55" data-duration="6.41" data-track-index="2" style="left:60px;top:1090px;width:960px;height:370px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-09"><div class="root panel dark"><div class="wahead"><span class="wa"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" fill="#fff"/></svg></span><b>Vendedor IA</b><i>en WhatsApp</i><span class="moon">Responde incluso de noche</span></div><div class="bub in">¿Tienes la blusa en talla M?</div><div class="bub out">Sí, quedan 4 · S/ 89 ✓</div></div></div></div>
+  <div class="card-host clip" data-card-id="card-10" data-start="41.01" data-duration="6.83" data-track-index="3" style="left:60px;top:1130px;width:960px;height:330px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-10"><div class="root panel col"><div class="k">SIN SABER DE TECNOLOGÍA</div><div class="t">Sube tus productos</div><div class="chips"><span class="chip c1"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg> Desde Excel</span><span class="chip c2"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#A65353" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" />
+</svg> Fotos del celular</span></div></div></div></div>
+  <div class="card-host clip" data-card-id="card-11" data-start="47.89" data-duration="6.71" data-track-index="2" style="left:0px;top:0px;width:1080px;height:1920px;visibility:hidden;opacity:0;"><div class="card" data-card-id="card-11"><div class="root panel col center cta"><img class="logo" src="img/encatalogo-logo.svg" alt=""><div class="t">Pruébalo <em>7 días gratis</em></div><div class="btn">Sin tarjeta</div><div class="url">encatalogo.pe</div></div></div></div>
+    <div class="cap" id="cap0"><span>Si todavía anotas tus</span></div>
+  <div class="cap" id="cap1"><span>ventas en un <b>cuaderno,</b></span></div>
+  <div class="cap" id="cap2"><span>escúchame un minuto.</span></div>
+  <div class="cap" id="cap3"><span>Seguro te ha pasado.</span></div>
+  <div class="cap" id="cap4"><span>Uno,</span></div>
+  <div class="cap" id="cap5"><span>un cliente te pide</span></div>
+  <div class="cap" id="cap6"><span>una <b>talla</b> y no</span></div>
+  <div class="cap" id="cap7"><span>sabes si te queda.</span></div>
+  <div class="cap" id="cap8"><span>Dos,</span></div>
+  <div class="cap" id="cap9"><span>respondes chats hasta la</span></div>
+  <div class="cap" id="cap10"><span><b>medianoche</b> y aun así</span></div>
+  <div class="cap" id="cap11"><span>se te escapan las</span></div>
+  <div class="cap" id="cap12"><span>ventas.</span></div>
+  <div class="cap" id="cap13"><span>Tres,</span></div>
+  <div class="cap" id="cap14"><span>el cuaderno o el</span></div>
+  <div class="cap" id="cap15"><span><b>Excel</b> nunca cuadra con</span></div>
+  <div class="cap" id="cap16"><span>lo que tienes en</span></div>
+  <div class="cap" id="cap17"><span>tienda o te demoras</span></div>
+  <div class="cap" id="cap18"><span>demasiado.</span></div>
+  <div class="cap" id="cap19"><span>Por eso es que</span></div>
+  <div class="cap" id="cap20"><span>hemos creado <b>EnCatalogo.</b></span></div>
+  <div class="cap" id="cap21"><span>Cada venta descuenta tu</span></div>
+  <div class="cap" id="cap22"><span><b>stock</b> solamente de forma</span></div>
+  <div class="cap" id="cap23"><span><b>automática.</b></span></div>
+  <div class="cap" id="cap24"><span>Ves desde el <b>celular</b></span></div>
+  <div class="cap" id="cap25"><span>qué tienes y qué</span></div>
+  <div class="cap" id="cap26"><span>te falta.</span></div>
+  <div class="cap" id="cap27"><span>Emites tu <b>boleta</b> en</span></div>
+  <div class="cap" id="cap28"><span>el momento y un</span></div>
+  <div class="cap" id="cap29"><span>vendedor con <b>IA</b> responde</span></div>
+  <div class="cap" id="cap30"><span>tu <b>WhatsApp</b> con tus</span></div>
+  <div class="cap" id="cap31"><span>precios reales,</span></div>
+  <div class="cap" id="cap32"><span>incluso cuando duermes.</span></div>
+  <div class="cap" id="cap33"><span>Y no necesitas saber</span></div>
+  <div class="cap" id="cap34"><span>de <b>tecnología.</b></span></div>
+  <div class="cap" id="cap35"><span>Subes tus productos desde</span></div>
+  <div class="cap" id="cap36"><span><b>Excel</b> o con fotos</span></div>
+  <div class="cap" id="cap37"><span>del <b>celular.</b></span></div>
+  <div class="cap" id="cap38"><span>Pruébalo <b>7</b> días <b>gratis</b></span></div>
+  <div class="cap" id="cap39"><span>sin <b>tarjeta</b> en encatalogo.pe</span></div>
+  <script src="vendor/gsap.min.js"></script>
+  <script>
+  (function () {
+    const tl = window.gsap.timeline({ paused: true });
+    const capShow = (sel, a, b) => {
+      tl.fromTo(sel, { autoAlpha:0, y:10, scale:.96 }, { autoAlpha:1, y:0, scale:1, duration:.15, ease:"back.out(2)" }, Math.max(0, a - .04));
+      tl.set(sel, { autoAlpha:0 }, b);
+    };
+    tl.fromTo("#brandbar", { opacity:0, y:-20 }, { opacity:1, y:0, duration:.5, ease:"power3.out" }, 0.1);
+        tl.set('.card-host[data-card-id="card-01"]', { visibility:'visible' }, 0.25);
+    tl.fromTo('.card-host[data-card-id="card-01"]', { opacity:0, y:60 }, { opacity:1, y:0, duration:.45, ease:'power3.out' }, 0.25);
+    tl.to('.card-host[data-card-id="card-01"]', { opacity:0, y:30, duration:.25, ease:'power2.in' }, 3.65);
+    tl.set('.card-host[data-card-id="card-01"]', { visibility:'hidden' }, 3.9);
+    tl.set('.card-host[data-card-id="card-02"]', { visibility:'visible' }, 6.44);
+    tl.fromTo('.card-host[data-card-id="card-02"]', { opacity:0, y:60 }, { opacity:1, y:0, duration:.45, ease:'power3.out' }, 6.44);
+    tl.to('.card-host[data-card-id="card-02"]', { opacity:0, y:30, duration:.25, ease:'power2.in' }, 9.7);
+    tl.set('.card-host[data-card-id="card-02"]', { visibility:'hidden' }, 9.95);
+    tl.set('.card-host[data-card-id="card-03"]', { visibility:'visible' }, 10.0);
+    tl.fromTo('.card-host[data-card-id="card-03"]', { opacity:0, y:60 }, { opacity:1, y:0, duration:.45, ease:'power3.out' }, 10.0);
+    tl.to('.card-host[data-card-id="card-03"]', { opacity:0, y:30, duration:.25, ease:'power2.in' }, 14.9);
+    tl.set('.card-host[data-card-id="card-03"]', { visibility:'hidden' }, 15.15);
+    tl.set('.card-host[data-card-id="card-04"]', { visibility:'visible' }, 15.2);
+    tl.fromTo('.card-host[data-card-id="card-04"]', { opacity:0, y:60 }, { opacity:1, y:0, duration:.45, ease:'power3.out' }, 15.2);
+    tl.to('.card-host[data-card-id="card-04"]', { opacity:0, y:30, duration:.25, ease:'power2.in' }, 21.56);
+    tl.set('.card-host[data-card-id="card-04"]', { visibility:'hidden' }, 21.81);
+    tl.set('.card-host[data-card-id="card-05"]', { visibility:'visible' }, 21.91);
+    tl.fromTo('.card-host[data-card-id="card-05"]', { opacity:0, y:60 }, { opacity:1, y:0, duration:.45, ease:'power3.out' }, 21.91);
+    tl.to('.card-host[data-card-id="card-05"]', { opacity:0, y:30, duration:.25, ease:'power2.in' }, 24.51);
+    tl.set('.card-host[data-card-id="card-05"]', { visibility:'hidden' }, 24.76);
+    tl.set('.card-host[data-card-id="card-06"]', { visibility:'visible' }, 24.81);
+    tl.fromTo('.card-host[data-card-id="card-06"]', { opacity:0, y:60 }, { opacity:1, y:0, duration:.45, ease:'power3.out' }, 24.81);
+    tl.to('.card-host[data-card-id="card-06"]', { opacity:0, y:30, duration:.25, ease:'power2.in' }, 28.81);
+    tl.set('.card-host[data-card-id="card-06"]', { visibility:'hidden' }, 29.06);
+    tl.set('.card-host[data-card-id="card-07"]', { visibility:'visible' }, 29.11);
+    tl.fromTo('.card-host[data-card-id="card-07"]', { opacity:0, y:60 }, { opacity:1, y:0, duration:.45, ease:'power3.out' }, 29.11);
+    tl.to('.card-host[data-card-id="card-07"]', { opacity:0, y:30, duration:.25, ease:'power2.in' }, 32.21);
+    tl.set('.card-host[data-card-id="card-07"]', { visibility:'hidden' }, 32.46);
+    tl.set('.card-host[data-card-id="card-08"]', { visibility:'visible' }, 32.51);
+    tl.fromTo('.card-host[data-card-id="card-08"]', { opacity:0, y:60 }, { opacity:1, y:0, duration:.45, ease:'power3.out' }, 32.51);
+    tl.to('.card-host[data-card-id="card-08"]', { opacity:0, y:30, duration:.25, ease:'power2.in' }, 34.3);
+    tl.set('.card-host[data-card-id="card-08"]', { visibility:'hidden' }, 34.55);
+    tl.set('.card-host[data-card-id="card-09"]', { visibility:'visible' }, 34.55);
+    tl.fromTo('.card-host[data-card-id="card-09"]', { opacity:0, y:60 }, { opacity:1, y:0, duration:.45, ease:'power3.out' }, 34.55);
+    tl.to('.card-host[data-card-id="card-09"]', { opacity:0, y:30, duration:.25, ease:'power2.in' }, 40.71);
+    tl.set('.card-host[data-card-id="card-09"]', { visibility:'hidden' }, 40.96);
+    tl.set('.card-host[data-card-id="card-10"]', { visibility:'visible' }, 41.01);
+    tl.fromTo('.card-host[data-card-id="card-10"]', { opacity:0, y:60 }, { opacity:1, y:0, duration:.45, ease:'power3.out' }, 41.01);
+    tl.to('.card-host[data-card-id="card-10"]', { opacity:0, y:30, duration:.25, ease:'power2.in' }, 47.59);
+    tl.set('.card-host[data-card-id="card-10"]', { visibility:'hidden' }, 47.84);
+    tl.set('.card-host[data-card-id="card-11"]', { visibility:'visible' }, 47.89);
+    tl.fromTo('.card-host[data-card-id="card-11"]', { opacity:0 }, { opacity:1, duration:.5, ease:'power2.out' }, 47.89);
+    tl.fromTo('.card[data-card-id="card-01"] .ic', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.4,ease:'back.out(1.8)'}, 0.4);
+    tl.fromTo('.card[data-card-id="card-01"] .k', {opacity:0,y:16}, {opacity:1,y:0,duration:.4,ease:'power3.out'}, 0.5);
+    tl.fromTo('.card[data-card-id="card-01"] .t', {opacity:0,y:24}, {opacity:1,y:0,duration:.5,ease:'power3.out'}, 0.7);
+    tl.fromTo('.card[data-card-id="card-02"] .num', {opacity:0,scale:.5,rotation:-8}, {opacity:1,scale:1,rotation:0,duration:.45,ease:'back.out(2)'}, 6.54);
+    tl.fromTo('.card[data-card-id="card-02"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 6.69);
+    tl.fromTo('.card[data-card-id="card-02"] .s', {opacity:0,y:14}, {opacity:1,y:0,duration:.4,ease:'power2.out'}, 6.94);
+    tl.fromTo('.card[data-card-id="card-02"] .ic', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(1.8)'}, 7.04);
+    tl.fromTo('.card[data-card-id="card-03"] .num', {opacity:0,scale:.5,rotation:-8}, {opacity:1,scale:1,rotation:0,duration:.45,ease:'back.out(2)'}, 10.1);
+    tl.fromTo('.card[data-card-id="card-03"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 10.25);
+    tl.fromTo('.card[data-card-id="card-03"] .s', {opacity:0,y:14}, {opacity:1,y:0,duration:.4,ease:'power2.out'}, 10.5);
+    tl.fromTo('.card[data-card-id="card-03"] .ic', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(1.8)'}, 10.6);
+    tl.fromTo('.card[data-card-id="card-04"] .num', {opacity:0,scale:.5,rotation:-8}, {opacity:1,scale:1,rotation:0,duration:.45,ease:'back.out(2)'}, 15.3);
+    tl.fromTo('.card[data-card-id="card-04"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 15.45);
+    tl.fromTo('.card[data-card-id="card-04"] .s', {opacity:0,y:14}, {opacity:1,y:0,duration:.4,ease:'power2.out'}, 15.7);
+    tl.fromTo('.card[data-card-id="card-04"] .ic', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(1.8)'}, 15.8);
+    tl.fromTo('.card[data-card-id="card-05"] .logo', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.5,ease:'back.out(1.6)'}, 22.01);
+    tl.fromTo('.card[data-card-id="card-05"] .t', {opacity:0,y:20}, {opacity:1,y:0,duration:.45,ease:'power3.out'}, 22.26);
+    tl.fromTo('.card[data-card-id="card-06"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 24.91);
+    tl.fromTo('.card[data-card-id="card-06"] .sale', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(2)'}, 25.71);
+    tl.fromTo('.card[data-card-id="card-06"] .badge-ok', {opacity:0,y:12}, {opacity:1,y:0,duration:.35,ease:'power2.out'}, 27.99);
+    tl.fromTo('.card[data-card-id="card-07"] .ic', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(1.8)'}, 29.21);
+    tl.fromTo('.card[data-card-id="card-07"] .k', {opacity:0,y:12}, {opacity:1,y:0,duration:.35,ease:'power2.out'}, 29.31);
+    tl.fromTo('.card[data-card-id="card-07"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 29.41);
+    tl.fromTo('.card[data-card-id="card-07"] .s', {opacity:0,y:12}, {opacity:1,y:0,duration:.35,ease:'power2.out'}, 29.66);
+    tl.fromTo('.card[data-card-id="card-08"] .ic', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(1.8)'}, 32.61);
+    tl.fromTo('.card[data-card-id="card-08"] .k', {opacity:0,y:12}, {opacity:1,y:0,duration:.35,ease:'power2.out'}, 32.71);
+    tl.fromTo('.card[data-card-id="card-08"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 32.81);
+    tl.fromTo('.card[data-card-id="card-08"] .s', {opacity:0,y:12}, {opacity:1,y:0,duration:.35,ease:'power2.out'}, 33.06);
+    tl.fromTo('.card[data-card-id="card-09"] .bub.in', {opacity:0,y:20}, {opacity:1,y:0,duration:.35,ease:'back.out(1.6)'}, 34.75);
+    tl.fromTo('.card[data-card-id="card-09"] .bub.out', {opacity:0,y:20}, {opacity:1,y:0,duration:.35,ease:'back.out(1.6)'}, 37.36);
+    tl.fromTo('.card[data-card-id="card-09"] .moon', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.35,ease:'back.out(2)'}, 39.9);
+    tl.fromTo('.card[data-card-id="card-10"] .t', {opacity:0,x:-40}, {opacity:1,x:0,duration:.45,ease:'power3.out'}, 41.11);
+    tl.fromTo('.card[data-card-id="card-10"] .chip.c1', {opacity:0,scale:.7}, {opacity:1,scale:1,duration:.35,ease:'back.out(2)'}, 44.64);
+    tl.fromTo('.card[data-card-id="card-10"] .chip.c2', {opacity:0,scale:.7}, {opacity:1,scale:1,duration:.35,ease:'back.out(2)'}, 45.44);
+    tl.fromTo('.card[data-card-id="card-11"] .logo', {opacity:0,scale:.6}, {opacity:1,scale:1,duration:.5,ease:'back.out(1.6)'}, 47.99);
+    tl.fromTo('.card[data-card-id="card-11"] .t', {opacity:0,y:24}, {opacity:1,y:0,duration:.5,ease:'power3.out'}, 48.19);
+    tl.fromTo('.card[data-card-id="card-11"] .btn', {opacity:0,scale:.7}, {opacity:1,scale:1,duration:.45,ease:'back.out(1.8)'}, 49.28);
+    tl.fromTo('.card[data-card-id="card-11"] .url', {opacity:0,y:12}, {opacity:1,y:0,duration:.4,ease:'power2.out'}, 50.3);
+    (() => { const o={v:24}; tl.to(o, { v:23, duration:.3, onUpdate:()=>{ const el=document.getElementById('card-06-n'); if(el) el.textContent=Math.round(o.v); } }, 25.81); })();
+        capShow("#cap0", 0.360, 1.560);
+    capShow("#cap1", 1.560, 2.920);
+    capShow("#cap2", 2.920, 4.700);
+    capShow("#cap3", 4.700, 6.140);
+    capShow("#cap4", 6.540, 6.880);
+    capShow("#cap5", 6.880, 7.840);
+    capShow("#cap6", 7.840, 8.800);
+    capShow("#cap7", 8.800, 10.100);
+    capShow("#cap8", 10.100, 10.500);
+    capShow("#cap9", 10.500, 11.900);
+    capShow("#cap10", 11.900, 13.500);
+    capShow("#cap11", 13.500, 14.460);
+    capShow("#cap12", 14.460, 15.300);
+    capShow("#cap13", 15.300, 15.680);
+    capShow("#cap14", 15.680, 16.580);
+    capShow("#cap15", 16.580, 18.360);
+    capShow("#cap16", 18.360, 19.420);
+    capShow("#cap17", 19.420, 20.720);
+    capShow("#cap18", 20.720, 21.760);
+    capShow("#cap19", 21.960, 22.760);
+    capShow("#cap20", 22.760, 24.800);
+    capShow("#cap21", 24.860, 26.339);
+    capShow("#cap22", 26.339, 28.040);
+    capShow("#cap23", 28.040, 29.160);
+    capShow("#cap24", 29.160, 30.680);
+    capShow("#cap25", 30.680, 31.580);
+    capShow("#cap26", 31.580, 32.540);
+    capShow("#cap27", 32.560, 33.820);
+    capShow("#cap28", 33.820, 34.820);
+    capShow("#cap29", 34.820, 36.540);
+    capShow("#cap30", 36.540, 37.460);
+    capShow("#cap31", 37.460, 38.600);
+    capShow("#cap32", 38.600, 40.900);
+    capShow("#cap33", 41.060, 42.220);
+    capShow("#cap34", 42.220, 43.460);
+    capShow("#cap35", 43.460, 44.740);
+    capShow("#cap36", 44.740, 46.160);
+    capShow("#cap37", 46.160, 47.740);
+    capShow("#cap38", 47.940, 49.380);
+    capShow("#cap39", 49.380, 52.240);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["talking-head-recut"] = tl;
+  })();
+  </script>
+</div>
+</body></html>

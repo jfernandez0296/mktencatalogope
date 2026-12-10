@@ -1,0 +1,150 @@
+{
+ "schemaVersion": 3,
+ "composition": {
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 54.6,
+  "layout": "portrait",
+  "themeId": "encatalogo",
+  "seed": 1
+ },
+ "videoTrack": {
+  "sourcePath": "input-video.mp4",
+  "startSec": 0,
+  "endSec": 54.6,
+  "bounds": {
+   "x": 0,
+   "y": 0,
+   "width": 1080,
+   "height": 1920
+  }
+ },
+ "subtitles": {
+  "enabled": true
+ },
+ "cards": [
+  {
+   "id": "card-01",
+   "intent": "hook",
+   "startSec": 0.25,
+   "endSec": 3.9,
+   "accentIndex": 0,
+   "zone": "lower-third",
+   "contentHints": {
+    "kicker": "¿TODAVÍA ANOTAS EN UN CUADERNO?",
+    "title": "Escúchame <em>un minuto</em>"
+   }
+  },
+  {
+   "id": "card-02",
+   "intent": "num",
+   "startSec": 6.44,
+   "endSec": 9.95,
+   "accentIndex": 0,
+   "zone": "lower-third",
+   "contentHints": {
+    "n": "1",
+    "title": "¿Me queda la talla?",
+    "sub": "El cliente pregunta y no sabes si hay."
+   }
+  },
+  {
+   "id": "card-03",
+   "intent": "num",
+   "startSec": 10.0,
+   "endSec": 15.15,
+   "accentIndex": 0,
+   "zone": "lower-third",
+   "contentHints": {
+    "n": "2",
+    "title": "Chats hasta la medianoche",
+    "sub": "Y aun así se escapan ventas."
+   }
+  },
+  {
+   "id": "card-04",
+   "intent": "num",
+   "startSec": 15.2,
+   "endSec": 21.81,
+   "accentIndex": 0,
+   "zone": "lower-third",
+   "contentHints": {
+    "n": "3",
+    "title": "El cuaderno no cuadra",
+    "sub": "Ni el Excel con lo que hay en tienda."
+   }
+  },
+  {
+   "id": "card-05",
+   "intent": "brand",
+   "startSec": 21.91,
+   "endSec": 24.76,
+   "accentIndex": 0,
+   "zone": "lower-third",
+   "contentHints": {}
+  },
+  {
+   "id": "card-06",
+   "intent": "stock",
+   "startSec": 24.81,
+   "endSec": 29.06,
+   "accentIndex": 0,
+   "zone": "lower-third",
+   "contentHints": {}
+  },
+  {
+   "id": "card-07",
+   "intent": "feat",
+   "startSec": 29.11,
+   "endSec": 32.46,
+   "accentIndex": 0,
+   "zone": "lower-third",
+   "contentHints": {
+    "kicker": "APP MÓVIL",
+    "title": "Qué tienes y qué te falta",
+    "sub": "Desde el celular."
+   }
+  },
+  {
+   "id": "card-08",
+   "intent": "feat",
+   "startSec": 32.51,
+   "endSec": 34.55,
+   "accentIndex": 0,
+   "zone": "lower-third",
+   "contentHints": {
+    "kicker": "CAJA",
+    "title": "Comprobante en el momento",
+    "sub": "Cada venta, en el mismo flujo."
+   }
+  },
+  {
+   "id": "card-09",
+   "intent": "wa",
+   "startSec": 34.55,
+   "endSec": 40.96,
+   "accentIndex": 0,
+   "zone": "lower-third",
+   "contentHints": {}
+  },
+  {
+   "id": "card-10",
+   "intent": "tech",
+   "startSec": 41.01,
+   "endSec": 47.84,
+   "accentIndex": 0,
+   "zone": "lower-third",
+   "contentHints": {}
+  },
+  {
+   "id": "card-11",
+   "intent": "cta",
+   "startSec": 47.89,
+   "endSec": 54.6,
+   "accentIndex": 0,
+   "zone": "fullscreen",
+   "contentHints": {}
+  }
+ ]
+}
