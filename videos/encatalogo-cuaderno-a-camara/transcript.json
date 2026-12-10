@@ -1,657 +1,657 @@
 [
 {
 "text": "Si",
-"start": 0.36,
-"end": 0.42
+"start": 0.327,
+"end": 0.382
 },
 {
 "text": "todavía",
-"start": 0.48,
-"end": 0.92
+"start": 0.436,
+"end": 0.836
 },
 {
 "text": "anotas",
-"start": 0.98,
-"end": 1.28
+"start": 0.891,
+"end": 1.164
 },
 {
 "text": "tus",
-"start": 1.34,
-"end": 1.52
+"start": 1.218,
+"end": 1.382
 },
 {
 "text": "ventas",
-"start": 1.56,
-"end": 1.9
+"start": 1.418,
+"end": 1.727
 },
 {
 "text": "en",
-"start": 1.96,
-"end": 2.04
+"start": 1.782,
+"end": 1.855
 },
 {
 "text": "un",
-"start": 2.1,
-"end": 2.2
+"start": 1.909,
+"end": 2.0
 },
 {
 "text": "cuaderno,",
-"start": 2.22,
-"end": 2.7
+"start": 2.018,
+"end": 2.455
 },
 {
 "text": "escúchame",
-"start": 2.92,
-"end": 3.5
+"start": 2.655,
+"end": 3.182
 },
 {
 "text": "un",
-"start": 3.7,
-"end": 3.78
+"start": 3.364,
+"end": 3.436
 },
 {
 "text": "minuto.",
-"start": 3.82,
-"end": 4.22
+"start": 3.473,
+"end": 3.836
 },
 {
 "text": "Seguro",
-"start": 4.7,
-"end": 5.02
+"start": 4.273,
+"end": 4.564
 },
 {
 "text": "te",
-"start": 5.06,
-"end": 5.1
+"start": 4.6,
+"end": 4.636
 },
 {
 "text": "ha",
-"start": 5.12,
-"end": 5.14
+"start": 4.655,
+"end": 4.673
 },
 {
 "text": "pasado.",
-"start": 5.2,
-"end": 5.64
+"start": 4.727,
+"end": 5.127
 },
 {
 "text": "Uno,",
-"start": 6.54,
-"end": 6.74
+"start": 5.945,
+"end": 6.127
 },
 {
 "text": "un",
-"start": 6.88,
-"end": 6.98
+"start": 6.255,
+"end": 6.345
 },
 {
 "text": "cliente",
-"start": 7.02,
-"end": 7.46
+"start": 6.382,
+"end": 6.782
 },
 {
 "text": "te",
-"start": 7.52,
-"end": 7.6
+"start": 6.836,
+"end": 6.909
 },
 {
 "text": "pide",
-"start": 7.66,
-"end": 7.8
+"start": 6.964,
+"end": 7.091
 },
 {
 "text": "una",
-"start": 7.84,
-"end": 7.98
+"start": 7.127,
+"end": 7.255
 },
 {
 "text": "talla",
-"start": 8.04,
-"end": 8.48
+"start": 7.309,
+"end": 7.709
 },
 {
 "text": "y",
-"start": 8.52,
-"end": 8.58
+"start": 7.745,
+"end": 7.8
 },
 {
 "text": "no",
-"start": 8.62,
-"end": 8.74
+"start": 7.836,
+"end": 7.945
 },
 {
 "text": "sabes",
-"start": 8.8,
-"end": 9.12
+"start": 8.0,
+"end": 8.291
 },
 {
 "text": "si",
-"start": 9.18,
-"end": 9.28
+"start": 8.345,
+"end": 8.436
 },
 {
 "text": "te",
-"start": 9.32,
-"end": 9.42
+"start": 8.473,
+"end": 8.564
 },
 {
 "text": "queda.",
-"start": 9.48,
-"end": 9.78
+"start": 8.618,
+"end": 8.891
 },
 {
 "text": "Dos,",
-"start": 10.1,
-"end": 10.34
+"start": 9.182,
+"end": 9.4
 },
 {
 "text": "respondes",
-"start": 10.5,
-"end": 10.98
+"start": 9.545,
+"end": 9.982
 },
 {
 "text": "chats",
-"start": 11.02,
-"end": 11.44
+"start": 10.018,
+"end": 10.4
 },
 {
 "text": "hasta",
-"start": 11.48,
-"end": 11.7
+"start": 10.436,
+"end": 10.636
 },
 {
 "text": "la",
-"start": 11.76,
-"end": 11.84
+"start": 10.691,
+"end": 10.764
 },
 {
 "text": "medianoche",
-"start": 11.9,
-"end": 12.48
+"start": 10.818,
+"end": 11.345
 },
 {
 "text": "y",
-"start": 12.64,
-"end": 12.7
+"start": 11.491,
+"end": 11.545
 },
 {
 "text": "aun",
-"start": 12.74,
-"end": 12.96
+"start": 11.582,
+"end": 11.782
 },
 {
 "text": "así",
-"start": 13.02,
-"end": 13.3
+"start": 11.836,
+"end": 12.091
 },
 {
 "text": "se",
-"start": 13.5,
-"end": 13.6
+"start": 12.273,
+"end": 12.364
 },
 {
 "text": "te",
-"start": 13.62,
-"end": 13.68
+"start": 12.382,
+"end": 12.436
 },
 {
 "text": "escapan",
-"start": 13.7,
-"end": 14.22
+"start": 12.455,
+"end": 12.927
 },
 {
 "text": "las",
-"start": 14.26,
-"end": 14.4
+"start": 12.964,
+"end": 13.091
 },
 {
 "text": "ventas.",
-"start": 14.46,
-"end": 14.82
+"start": 13.145,
+"end": 13.473
 },
 {
 "text": "Tres,",
-"start": 15.3,
-"end": 15.52
+"start": 13.909,
+"end": 14.109
 },
 {
 "text": "el",
-"start": 15.68,
-"end": 15.76
+"start": 14.255,
+"end": 14.327
 },
 {
 "text": "cuaderno",
-"start": 15.82,
-"end": 16.34
+"start": 14.382,
+"end": 14.855
 },
 {
 "text": "o",
-"start": 16.34,
-"end": 16.38
+"start": 14.855,
+"end": 14.891
 },
 {
 "text": "el",
-"start": 16.44,
-"end": 16.52
+"start": 14.945,
+"end": 15.018
 },
 {
 "text": "Excel",
-"start": 16.58,
-"end": 16.92
+"start": 15.073,
+"end": 15.382
 },
 {
 "text": "nunca",
-"start": 17.4,
-"end": 17.7
+"start": 15.818,
+"end": 16.091
 },
 {
 "text": "cuadra",
-"start": 17.76,
-"end": 18.16
+"start": 16.145,
+"end": 16.509
 },
 {
 "text": "con",
-"start": 18.24,
-"end": 18.34
+"start": 16.582,
+"end": 16.673
 },
 {
 "text": "lo",
-"start": 18.36,
-"end": 18.46
+"start": 16.691,
+"end": 16.782
 },
 {
 "text": "que",
-"start": 18.5,
-"end": 18.64
+"start": 16.818,
+"end": 16.945
 },
 {
 "text": "tienes",
-"start": 18.72,
-"end": 19.16
+"start": 17.018,
+"end": 17.418
 },
 {
 "text": "en",
-"start": 19.22,
-"end": 19.36
+"start": 17.473,
+"end": 17.6
 },
 {
 "text": "tienda",
-"start": 19.42,
-"end": 19.8
+"start": 17.655,
+"end": 18.0
 },
 {
 "text": "o",
-"start": 19.84,
-"end": 19.9
+"start": 18.036,
+"end": 18.091
 },
 {
 "text": "te",
-"start": 19.98,
-"end": 20.08
+"start": 18.164,
+"end": 18.255
 },
 {
 "text": "demoras",
-"start": 20.12,
-"end": 20.66
+"start": 18.291,
+"end": 18.782
 },
 {
 "text": "demasiado.",
-"start": 20.72,
-"end": 21.26
+"start": 18.836,
+"end": 19.327
 },
 {
 "text": "Por",
-"start": 21.96,
-"end": 22.06
+"start": 19.964,
+"end": 20.055
 },
 {
 "text": "eso",
-"start": 22.14,
-"end": 22.42
+"start": 20.127,
+"end": 20.382
 },
 {
 "text": "es",
-"start": 22.48,
-"end": 22.56
+"start": 20.436,
+"end": 20.509
 },
 {
 "text": "que",
-"start": 22.58,
-"end": 22.68
+"start": 20.527,
+"end": 20.618
 },
 {
 "text": "hemos",
-"start": 22.76,
-"end": 22.98
+"start": 20.691,
+"end": 20.891
 },
 {
 "text": "creado",
-"start": 23.04,
-"end": 23.56
+"start": 20.945,
+"end": 21.418
 },
 {
 "text": "EnCatalogo.",
-"start": 23.78,
-"end": 24.3
+"start": 21.618,
+"end": 22.091
 },
 {
 "text": "Cada",
-"start": 24.86,
-"end": 25.08
+"start": 22.6,
+"end": 22.8
 },
 {
 "text": "venta",
-"start": 25.14,
-"end": 25.56
+"start": 22.855,
+"end": 23.236
 },
 {
 "text": "descuenta",
-"start": 25.62,
-"end": 26.1
+"start": 23.291,
+"end": 23.727
 },
 {
 "text": "tu",
-"start": 26.14,
-"end": 26.199
+"start": 23.764,
+"end": 23.817
 },
 {
 "text": "stock",
-"start": 26.339,
-"end": 26.6
+"start": 23.945,
+"end": 24.182
 },
 {
 "text": "solamente",
-"start": 27.04,
-"end": 27.64
+"start": 24.582,
+"end": 25.127
 },
 {
 "text": "de",
-"start": 27.68,
-"end": 27.78
+"start": 25.164,
+"end": 25.255
 },
 {
 "text": "forma",
-"start": 27.82,
-"end": 28.0
+"start": 25.291,
+"end": 25.455
 },
 {
 "text": "automática.",
-"start": 28.04,
-"end": 28.7
+"start": 25.491,
+"end": 26.091
 },
 {
 "text": "Ves",
-"start": 29.16,
-"end": 29.38
+"start": 26.509,
+"end": 26.709
 },
 {
 "text": "desde",
-"start": 29.88,
-"end": 30.0
+"start": 27.164,
+"end": 27.273
 },
 {
 "text": "el",
-"start": 30.04,
-"end": 30.08
+"start": 27.309,
+"end": 27.345
 },
 {
 "text": "celular",
-"start": 30.14,
-"end": 30.64
+"start": 27.4,
+"end": 27.855
 },
 {
 "text": "qué",
-"start": 30.68,
-"end": 30.82
+"start": 27.891,
+"end": 28.018
 },
 {
 "text": "tienes",
-"start": 30.9,
-"end": 31.3
+"start": 28.091,
+"end": 28.455
 },
 {
 "text": "y",
-"start": 31.36,
-"end": 31.42
+"start": 28.509,
+"end": 28.564
 },
 {
 "text": "qué",
-"start": 31.46,
-"end": 31.54
+"start": 28.6,
+"end": 28.673
 },
 {
 "text": "te",
-"start": 31.58,
-"end": 31.68
+"start": 28.709,
+"end": 28.8
 },
 {
 "text": "falta.",
-"start": 31.74,
-"end": 32.04
+"start": 28.855,
+"end": 29.127
 },
 {
 "text": "Emites",
-"start": 32.56,
-"end": 32.94
+"start": 29.6,
+"end": 29.945
 },
 {
 "text": "tu",
-"start": 32.98,
-"end": 33.06
+"start": 29.982,
+"end": 30.055
 },
 {
 "text": "boleta",
-"start": 33.1,
-"end": 33.58
+"start": 30.091,
+"end": 30.527
 },
 {
 "text": "en",
-"start": 33.66,
-"end": 33.76
+"start": 30.6,
+"end": 30.691
 },
 {
 "text": "el",
-"start": 33.82,
-"end": 33.9
+"start": 30.745,
+"end": 30.818
 },
 {
 "text": "momento",
-"start": 33.94,
-"end": 34.5
+"start": 30.855,
+"end": 31.364
 },
 {
 "text": "y",
-"start": 34.6,
-"end": 34.64
+"start": 31.455,
+"end": 31.491
 },
 {
 "text": "un",
-"start": 34.7,
-"end": 34.76
+"start": 31.545,
+"end": 31.6
 },
 {
 "text": "vendedor",
-"start": 34.82,
-"end": 35.26
+"start": 31.655,
+"end": 32.055
 },
 {
 "text": "con",
-"start": 35.32,
-"end": 35.46
+"start": 32.109,
+"end": 32.236
 },
 {
 "text": "IA",
-"start": 35.54,
-"end": 35.78
+"start": 32.309,
+"end": 32.527
 },
 {
 "text": "responde",
-"start": 35.86,
-"end": 36.48
+"start": 32.6,
+"end": 33.164
 },
 {
 "text": "tu",
-"start": 36.54,
-"end": 36.64
+"start": 33.218,
+"end": 33.309
 },
 {
 "text": "WhatsApp",
-"start": 36.7,
-"end": 37.08
+"start": 33.364,
+"end": 33.709
 },
 {
 "text": "con",
-"start": 37.14,
-"end": 37.26
+"start": 33.764,
+"end": 33.873
 },
 {
 "text": "tus",
-"start": 37.28,
-"end": 37.42
+"start": 33.891,
+"end": 34.018
 },
 {
 "text": "precios",
-"start": 37.46,
-"end": 37.72
+"start": 34.055,
+"end": 34.291
 },
 {
 "text": "reales,",
-"start": 37.78,
-"end": 38.2
+"start": 34.345,
+"end": 34.727
 },
 {
 "text": "incluso",
-"start": 38.6,
-"end": 39.18
+"start": 35.091,
+"end": 35.618
 },
 {
 "text": "cuando",
-"start": 39.26,
-"end": 39.8
+"start": 35.691,
+"end": 36.182
 },
 {
 "text": "duermes.",
-"start": 40.0,
-"end": 40.4
+"start": 36.364,
+"end": 36.727
 },
 {
 "text": "Y",
-"start": 41.06,
-"end": 41.14
+"start": 37.327,
+"end": 37.4
 },
 {
 "text": "no",
-"start": 41.2,
-"end": 41.42
+"start": 37.455,
+"end": 37.655
 },
 {
 "text": "necesitas",
-"start": 41.46,
-"end": 41.92
+"start": 37.691,
+"end": 38.109
 },
 {
 "text": "saber",
-"start": 41.98,
-"end": 42.2
+"start": 38.164,
+"end": 38.364
 },
 {
 "text": "de",
-"start": 42.22,
-"end": 42.28
+"start": 38.382,
+"end": 38.436
 },
 {
 "text": "tecnología.",
-"start": 42.34,
-"end": 42.98
+"start": 38.491,
+"end": 39.073
 },
 {
 "text": "Subes",
-"start": 43.46,
-"end": 43.68
+"start": 39.509,
+"end": 39.709
 },
 {
 "text": "tus",
-"start": 43.72,
-"end": 43.84
+"start": 39.745,
+"end": 39.855
 },
 {
 "text": "productos",
-"start": 43.88,
-"end": 44.38
+"start": 39.891,
+"end": 40.345
 },
 {
 "text": "desde",
-"start": 44.42,
-"end": 44.66
+"start": 40.382,
+"end": 40.6
 },
 {
 "text": "Excel",
-"start": 44.74,
-"end": 45.14
+"start": 40.673,
+"end": 41.036
 },
 {
 "text": "o",
-"start": 45.2,
-"end": 45.26
+"start": 41.091,
+"end": 41.145
 },
 {
 "text": "con",
-"start": 45.32,
-"end": 45.48
+"start": 41.2,
+"end": 41.345
 },
 {
 "text": "fotos",
-"start": 45.54,
-"end": 46.08
+"start": 41.4,
+"end": 41.891
 },
 {
 "text": "del",
-"start": 46.16,
-"end": 46.38
+"start": 41.964,
+"end": 42.164
 },
 {
 "text": "celular.",
-"start": 46.8,
-"end": 47.24
+"start": 42.545,
+"end": 42.945
 },
 {
 "text": "Pruébalo",
-"start": 47.94,
-"end": 48.32
+"start": 43.582,
+"end": 43.927
 },
 {
 "text": "7",
-"start": 48.36,
-"end": 48.56
+"start": 43.964,
+"end": 44.145
 },
 {
 "text": "días",
-"start": 48.6,
-"end": 48.74
+"start": 44.182,
+"end": 44.309
 },
 {
 "text": "gratis",
-"start": 48.8,
-"end": 49.3
+"start": 44.364,
+"end": 44.818
 },
 {
 "text": "sin",
-"start": 49.38,
-"end": 49.5
+"start": 44.891,
+"end": 45.0
 },
 {
 "text": "tarjeta",
-"start": 49.54,
-"end": 50.14
+"start": 45.036,
+"end": 45.582
 },
 {
 "text": "en",
-"start": 50.24,
-"end": 50.34
+"start": 45.673,
+"end": 45.764
 },
 {
 "text": "encatalogo.pe",
-"start": 50.4,
-"end": 51.84
+"start": 45.818,
+"end": 47.127
 }
 ]

@@ -4,7 +4,7 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "durationSeconds": 54.6,
+  "durationSeconds": 49.637,
   "layout": "portrait",
   "themeId": "encatalogo",
   "seed": 1
@@ -12,7 +12,7 @@
  "videoTrack": {
   "sourcePath": "input-video.mp4",
   "startSec": 0,
-  "endSec": 54.6,
+  "endSec": 49.637,
   "bounds": {
    "x": 0,
    "y": 0,
@@ -39,8 +39,8 @@
   {
    "id": "card-02",
    "intent": "num",
-   "startSec": 6.44,
-   "endSec": 9.95,
+   "startSec": 5.845,
+   "endSec": 9.032,
    "accentIndex": 0,
    "zone": "lower-third",
    "contentHints": {
@@ -52,8 +52,8 @@
   {
    "id": "card-03",
    "intent": "num",
-   "startSec": 10.0,
-   "endSec": 15.15,
+   "startSec": 9.082,
+   "endSec": 13.759,
    "accentIndex": 0,
    "zone": "lower-third",
    "contentHints": {
@@ -65,8 +65,8 @@
   {
    "id": "card-04",
    "intent": "num",
-   "startSec": 15.2,
-   "endSec": 21.81,
+   "startSec": 13.809,
+   "endSec": 19.814,
    "accentIndex": 0,
    "zone": "lower-third",
    "contentHints": {
@@ -78,8 +78,8 @@
   {
    "id": "card-05",
    "intent": "brand",
-   "startSec": 21.91,
-   "endSec": 24.76,
+   "startSec": 19.914,
+   "endSec": 22.5,
    "accentIndex": 0,
    "zone": "lower-third",
    "contentHints": {}
@@ -87,8 +87,8 @@
   {
    "id": "card-06",
    "intent": "stock",
-   "startSec": 24.81,
-   "endSec": 29.06,
+   "startSec": 22.55,
+   "endSec": 26.409,
    "accentIndex": 0,
    "zone": "lower-third",
    "contentHints": {}
@@ -96,8 +96,8 @@
   {
    "id": "card-07",
    "intent": "feat",
-   "startSec": 29.11,
-   "endSec": 32.46,
+   "startSec": 26.459,
+   "endSec": 29.5,
    "accentIndex": 0,
    "zone": "lower-third",
    "contentHints": {
@@ -109,8 +109,8 @@
   {
    "id": "card-08",
    "intent": "feat",
-   "startSec": 32.51,
-   "endSec": 34.55,
+   "startSec": 29.55,
+   "endSec": 31.405,
    "accentIndex": 0,
    "zone": "lower-third",
    "contentHints": {
@@ -122,8 +122,8 @@
   {
    "id": "card-09",
    "intent": "wa",
-   "startSec": 34.55,
-   "endSec": 40.96,
+   "startSec": 31.405,
+   "endSec": 37.227,
    "accentIndex": 0,
    "zone": "lower-third",
    "contentHints": {}
@@ -131,8 +131,8 @@
   {
    "id": "card-10",
    "intent": "tech",
-   "startSec": 41.01,
-   "endSec": 47.84,
+   "startSec": 37.277,
+   "endSec": 43.482,
    "accentIndex": 0,
    "zone": "lower-third",
    "contentHints": {}
@@ -140,8 +140,8 @@
   {
    "id": "card-11",
    "intent": "cta",
-   "startSec": 47.89,
-   "endSec": 54.6,
+   "startSec": 43.532,
+   "endSec": 49.637,
    "accentIndex": 0,
    "zone": "fullscreen",
    "contentHints": {}

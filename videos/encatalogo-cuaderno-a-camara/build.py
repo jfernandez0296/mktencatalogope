@@ -1,15 +1,16 @@
 # Edición del video a cámara "Si todavía anotas tus ventas en un cuaderno…" con la identidad de EnCatalogo.pe.
 # Uso: python3 build.py   → escribe public/index.html, public/cards/*.html y storyboard.json
 # Fuente: stt.json (ElevenLabs Scribe, tiempos por palabra sobre el video original).
-# public/input-video.mp4 ya tiene recortados 0–1.3 s y la pausa 5.7–10.5 s del original.
+# public/input-video.mp4 ya tiene recortados 0–1.3 s y la pausa 5.7–10.5 s del original, y va a velocidad 1.1x.
 import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(HERE, "public")
 FPS, WD, HT = 30, 1080, 1920
-DUR = 54.6
+SPEED = 1.1
+DUR = 49.637
 
 def remap(t):  # tiempo del original → tiempo del video recortado
-    return round(t - 1.3 if t < 6 else t - 6.1, 3)
+    return round((t - 1.3 if t < 6 else t - 6.1) / SPEED, 3)
 
 FIX = {"notas": "anotas", "sabe": "sabes", "Catálogo.": "EnCatalogo.", "catálogo.pe.": "encatalogo.pe"}
 words = [w for w in json.load(open(os.path.join(HERE, "stt.json")))["words"] if w["type"] == "word"]
@@ -163,12 +164,12 @@ CSS_CARD = """
 .card-host .card .cta .url { font-size:40px; font-weight:700; color:#A65353; letter-spacing:.02em; }
 """
 
-LT = dict(left=60, top=1130, width=960, height=330)
+LT = dict(left=60, top=230, width=960, height=330)  # pared libre sobre la cabeza (cara ≈ y 650–1280)
 hosts, js = [], []
 for i, c in enumerate(CARDS):
     full = c["kind"] == "cta"
     bx = dict(left=0, top=0, width=WD, height=HT) if full else LT
-    if c["kind"] == "wa": bx = dict(LT, top=1090, height=370)
+    if c["kind"] == "wa": bx = dict(LT, top=210, height=370)
     frag = f'<div class="card" data-card-id="{c["id"]}">{body(c)}</div>'
     open(os.path.join(PUB, "cards", c["id"] + ".html"), "w").write(frag + "\n")
     s, e = round(c["start"], 3), round(c["end"], 3)
@@ -179,8 +180,8 @@ for i, c in enumerate(CARDS):
     if full:
         js.append(f"tl.fromTo('{H}', {{ opacity:0 }}, {{ opacity:1, duration:.5, ease:'power2.out' }}, {s});")
     else:
-        js.append(f"tl.fromTo('{H}', {{ opacity:0, y:60 }}, {{ opacity:1, y:0, duration:.45, ease:'power3.out' }}, {s});")
-        js.append(f"tl.to('{H}', {{ opacity:0, y:30, duration:.25, ease:'power2.in' }}, {round(e - .25, 3)});")
+        js.append(f"tl.fromTo('{H}', {{ opacity:0, y:-40 }}, {{ opacity:1, y:0, duration:.45, ease:'power3.out' }}, {s});")
+        js.append(f"tl.to('{H}', {{ opacity:0, y:-20, duration:.25, ease:'power2.in' }}, {round(e - .25, 3)});")
         js.append(f"tl.set('{H}', {{ visibility:'hidden' }}, {e});")
 for sel, frm, to, at in ANIM:
     js.append(f"tl.fromTo('{sel}', {frm}, {to}, {round(at, 3)});")
@@ -203,12 +204,12 @@ html, body {{ width:{WD}px; height:{HT}px; overflow:hidden; background:#0F0F10; 
 #stage {{ position:relative; width:{WD}px; height:{HT}px; overflow:hidden; }}
 .video-wrapper {{ position:absolute; left:0; top:0; width:{WD}px; height:{HT}px; overflow:hidden; }}
 .video-wrapper video {{ width:100%; height:100%; object-fit:cover; }}
-.grade {{ position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(15,15,16,.35) 0%, rgba(15,15,16,0) 14%, rgba(15,15,16,0) 52%, rgba(15,15,16,.45) 100%); }}
+.grade {{ position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(15,15,16,.25) 0%, rgba(15,15,16,0) 30%, rgba(15,15,16,0) 52%, rgba(15,15,16,.45) 100%); }}
 .brandbar {{ position:absolute; left:56px; top:110px; display:flex; align-items:center; gap:14px; padding:12px 24px 12px 14px; border-radius:999px; background:rgba(242,237,228,.94); font-size:30px; font-weight:700; color:#0F0F10; }}
 .brandbar img {{ height:46px; }}
 .card-host {{ position:absolute; pointer-events:none; }}
 .card-host .card {{ position:relative; width:100%; height:100%; }}
-.cap {{ position:absolute; left:0; width:{WD}px; top:1500px; text-align:center; visibility:hidden; opacity:0; }}
+.cap {{ position:absolute; left:0; width:{WD}px; top:1400px; text-align:center; visibility:hidden; opacity:0; }}
 .cap span {{ display:inline-block; padding:12px 26px; border-radius:18px; background:rgba(15,15,16,.82); color:#fff; font-size:46px; font-weight:700; letter-spacing:-.01em; }}
 .cap span b {{ color:#D99873; font-weight:700; }}
 {CSS_CARD}
