@@ -45,7 +45,7 @@ for i, c in enumerate(caps):
         ws_html.append(f'<i id="w{i}_{j}" class="w{" hl" if hl else ""}">{x["text"]}</i>')
         nxt = c[j + 1]["start"] if j + 1 < len(c) else b
         base = "#D99873" if hl else "#FFFFFF"
-        CAP_JS.append(f'tl.to("#w{i}_{j}", {{ color:"#F2C9A8", scale:1.12, duration:.08, ease:"power2.out" }}, {x["start"]:.3f}); tl.to("#w{i}_{j}", {{ color:"{base}", scale:1, duration:.12 }}, {max(x["start"] + .1, nxt - .02):.3f});')
+        CAP_JS.append(f'tl.to("#w{i}_{j}", {{ color:"#F2C9A8", scale:1.06, duration:.08, ease:"power2.out" }}, {x["start"]:.3f}); tl.to("#w{i}_{j}", {{ color:"{base}", scale:1, duration:.12 }}, {max(x["start"] + .1, nxt - .02):.3f});')
     CAP_HTML.append(f'<div class="cap" id="cap{i}"><span>{" ".join(ws_html)}</span></div>')
     CAP_JS.append(f'capShow("#cap{i}", {a:.3f}, {b:.3f});')
 
@@ -232,7 +232,7 @@ html, body {{ width:{WD}px; height:{HT}px; overflow:hidden; background:#0F0F10; 
 .card-host .card {{ position:relative; width:100%; height:100%; }}
 .cap {{ position:absolute; left:0; width:{WD}px; top:1400px; text-align:center; visibility:hidden; opacity:0; }}
 .cap span {{ display:inline-block; padding:12px 26px; border-radius:18px; background:rgba(15,15,16,.82); color:#fff; font-size:46px; font-weight:700; letter-spacing:-.01em; }}
-.cap span i.w {{ font-style:normal; display:inline-block; margin:0 .06em; color:#FFFFFF; transform-origin:50% 70%; }}
+.cap span i.w {{ font-style:normal; display:inline-block; margin:0 .16em; color:#FFFFFF; transform-origin:50% 70%; }}
 .cap span i.w.hl {{ color:#D99873; }}
 .flash {{ position:absolute; inset:0; background:#F2EDE4; opacity:0; pointer-events:none; }}
 .video-wrapper {{ transform-origin:50% 42%; }}
