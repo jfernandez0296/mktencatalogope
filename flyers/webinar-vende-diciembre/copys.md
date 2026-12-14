@@ -1,11 +1,11 @@
 # Copys · Del chat al pago: vende más en diciembre
 
-Martes 8 de diciembre · 8:30 pm (hora Lima) · Ponente: Jaime Fernández Chávez
+Martes 22 de diciembre · 8:30 pm (hora Lima) · Ponente: Jaime Fernández Chávez
 
 ## ¿Qué va en Luma?
 
 Nombre del evento: **Del chat al pago: vende más en diciembre · Webinar gratuito**
-Fecha y hora: 8 de diciembre, 8:30 pm · zona horaria **America/Lima**
+Fecha y hora: 22 de diciembre, 8:30 pm · zona horaria **America/Lima**
 
 ```
 ¿Tus clientes preguntan por WhatsApp, piden fotos y precios… y luego desaparecen? ¿Pasas horas confirmando pagos de Yape y Plin a mano?
@@ -30,7 +30,7 @@ Un chatbot contesta lo que le preguntan. Un vendedor recomienda, envía fotos y 
 
 ## Detalles
 
-- 📅 Martes 8 de diciembre
+- 📅 Martes 22 de diciembre
 - ⏰ 8:30 pm hora Perú (7:30 pm México · 8:30 pm Colombia · 10:30 pm Chile y Argentina)
 - 💻 Online y en vivo. Recibirás el enlace al registrarte.
 - ✅ Gratuito · Cupos limitados
@@ -53,7 +53,7 @@ Organiza EnCatalogo.pe, el sistema de ventas e inventario para marcas de retail 
 
 🎙️ *Ponente:* Jaime Fernández Chávez
 
-📅 *Martes 8 de diciembre*
+📅 *Martes 22 de diciembre*
 ⏰ *8:30 pm (hora Perú)*
 🇲🇽 7:30 pm · 🇨🇴 8:30 pm · 🇨🇱🇦🇷 10:30 pm
 
