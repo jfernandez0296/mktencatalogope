@@ -105,7 +105,7 @@ Imagen: `flyers/10-negocios/flyer-10-negocios-cuadrado.png`. Escrito en primera 
 ```
 👋 Hola, te cuento algo rápido.
 
-*Antes de que acabe el año* buscamos ayudar a *10 negocios* a empezar el 2027 con su *mercadería en orden* y su *negocio bajo control*.
+*Antes de que acabe el año* buscamos ayudar a *10 negocios* a empezar el 2027 con su *mercadería en orden*.
 
 *¿Qué significa en la práctica?*
 
@@ -116,9 +116,11 @@ Imagen: `flyers/10-negocios/flyer-10-negocios-cuadrado.png`. Escrito en primera 
 
 Es para negocios que venden *productos con precio* y atienden por *WhatsApp*.
 
-*Son solo 10 cupos* y el año se acaba en pocos días.
+*Son solo 10 cupos.*
 
-¿El tuyo podría ser uno? *Escríbeme al interno con toda confianza* y vemos juntos si te sirve. Sin compromiso. 🙌
+¿El tuyo podría ser uno? *Escríbeme al interno con toda confianza* y vemos si te sirve. Sin compromiso. 🙌
+
+🌐 Conoce más en *encatalogo.pe*
 ```
 
 Versión corta (estado o difusión):
