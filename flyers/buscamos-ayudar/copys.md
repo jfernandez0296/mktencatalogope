@@ -100,7 +100,7 @@ Sticker de encuesta (opcional): **Inventario** · **Caja y facturación** · **W
 
 ## ¿Qué va en el mensaje de WhatsApp de los 10 negocios?
 
-Imagen: `flyers/todo-en-uno/flyer-todo-en-uno-cuadrado.png`. Escrito en primera persona, para enviar desde el número personal.
+Imagen: `flyers/10-negocios/flyer-10-negocios-cuadrado.png`. Escrito en primera persona, para enviar desde el número personal.
 
 ```
 👋 Hola, te cuento algo rápido.
