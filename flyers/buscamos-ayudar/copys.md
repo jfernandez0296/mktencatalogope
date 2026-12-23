@@ -107,18 +107,18 @@ Imagen: `flyers/10-negocios/flyer-10-negocios-cuadrado.png`. Escrito en primera 
 
 Antes de que acabe el año buscamos ayudar a *10 negocios* a empezar el 2027 con su mercadería en orden y su negocio bajo control.
 
-¿Qué significa eso en la práctica?
+¿Qué significa en la práctica?
 
 📦 Saber qué tienes, dónde está y qué falta.
 📱 Ver cómo va tu tienda desde el celular.
 🧾 Vender, cobrar y facturar en el mismo flujo.
 💬 Responder por WhatsApp con stock real, fotos y precios.
 
-¿Para quién es? Para negocios que venden productos con precio y atienden a sus clientes por WhatsApp: tiendas de moda, marcas con varias sedes y quienes venden por chat.
+Es para negocios que venden productos con precio y atienden por WhatsApp.
 
 Son solo *10 cupos* y el año se acaba en pocos días.
 
-¿Tu negocio podría ser uno de los 10? Escríbeme al interno con toda confianza, cuéntame qué vendes y vemos juntos si te sirve. Sin compromiso. 🙌
+¿El tuyo podría ser uno? Escríbeme al interno con toda confianza y vemos juntos si te sirve. Sin compromiso. 🙌
 ```
 
 Versión corta (estado o difusión):
